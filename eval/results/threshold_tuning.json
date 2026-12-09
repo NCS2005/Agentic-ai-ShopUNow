@@ -1,0 +1,74 @@
+{
+  "split_used": "dev",
+  "n": 10,
+  "points": [
+    {
+      "id": "E37",
+      "label": "rag_insufficient_evidence",
+      "top_id": "HR-08",
+      "top_similarity": 0.3034
+    },
+    {
+      "id": "E20",
+      "label": "rag_insufficient_evidence",
+      "top_id": "BIL-06",
+      "top_similarity": 0.3073
+    },
+    {
+      "id": "E27",
+      "label": "rag_answered",
+      "top_id": "HR-01",
+      "top_similarity": 0.3855
+    },
+    {
+      "id": "E04",
+      "label": "rag_answered",
+      "top_id": "BIL-01",
+      "top_similarity": 0.4482
+    },
+    {
+      "id": "E30",
+      "label": "rag_answered",
+      "top_id": "HR-11",
+      "top_similarity": 0.5315
+    },
+    {
+      "id": "E11",
+      "label": "rag_answered",
+      "top_id": "SHP-04",
+      "top_similarity": 0.5335
+    },
+    {
+      "id": "E07",
+      "label": "rag_answered",
+      "top_id": "SHP-06",
+      "top_similarity": 0.5667
+    },
+    {
+      "id": "E40",
+      "label": "rag_answered",
+      "top_id": "BIL-08",
+      "top_similarity": 0.6031
+    },
+    {
+      "id": "E01",
+      "label": "rag_answered",
+      "top_id": "BIL-06",
+      "top_similarity": 0.6069
+    },
+    {
+      "id": "E33",
+      "label": "rag_answered",
+      "top_id": "IT-09",
+      "top_similarity": 0.771
+    }
+  ],
+  "best_correct": 10,
+  "tied_threshold_range": [
+    0.31,
+    0.38
+  ],
+  "chosen_min_similarity": 0.34,
+  "embedder": "sentence-transformers/all-MiniLM-L6-v2|numpy",
+  "caveat": "Only 2 dev 'insufficient evidence' examples - this threshold is a weak, small-sample choice; the LLM generator's own 'insufficient' judgement is the second line of defence."
+}

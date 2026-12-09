@@ -1,0 +1,146 @@
+[
+  {
+    "id": "SHP-01",
+    "department": "shipping",
+    "department_name": "Shipping & Delivery",
+    "audience": "customer",
+    "question": "How can I track my order?",
+    "answer": "A tracking link is sent by email and SMS when your order ships. You can also track it in My Account > Orders > Track.",
+    "policy_ref": [
+      "SHP-P1"
+    ],
+    "dataset_version": "2026.1"
+  },
+  {
+    "id": "SHP-02",
+    "department": "shipping",
+    "department_name": "Shipping & Delivery",
+    "audience": "customer",
+    "question": "My tracking link shows no updates. Is something wrong?",
+    "answer": "Tracking updates can take up to 24 hours after dispatch to appear, so a new shipment may show no movement at first.",
+    "policy_ref": [
+      "SHP-P1"
+    ],
+    "dataset_version": "2026.1"
+  },
+  {
+    "id": "SHP-03",
+    "department": "shipping",
+    "department_name": "Shipping & Delivery",
+    "audience": "customer",
+    "question": "How long does standard delivery take?",
+    "answer": "Standard delivery takes 3-7 business days to metro cities and 5-10 business days to other locations. Deliveries are made between 9 AM and 9 PM.",
+    "policy_ref": [
+      "SHP-P2"
+    ],
+    "dataset_version": "2026.1"
+  },
+  {
+    "id": "SHP-04",
+    "department": "shipping",
+    "department_name": "Shipping & Delivery",
+    "audience": "customer",
+    "question": "Do you offer express delivery, and what are the delivery charges?",
+    "answer": "Express delivery takes 1-2 business days in selected metro pin codes and costs Rs. 99. Standard delivery is free on orders above Rs. 499; otherwise it costs Rs. 49.",
+    "policy_ref": [
+      "SHP-P2"
+    ],
+    "dataset_version": "2026.1"
+  },
+  {
+    "id": "SHP-05",
+    "department": "shipping",
+    "department_name": "Shipping & Delivery",
+    "audience": "customer",
+    "question": "My order has not arrived by the promised date. What should I do?",
+    "answer": "If your order is not delivered within 2 business days after the promised date, raise a Delayed Order request in My Account > Orders > Report an issue. ShopUNow investigates with the courier and updates you within 48 hours.",
+    "policy_ref": [
+      "SHP-P3"
+    ],
+    "dataset_version": "2026.1"
+  },
+  {
+    "id": "SHP-06",
+    "department": "shipping",
+    "department_name": "Shipping & Delivery",
+    "audience": "customer",
+    "question": "My parcel arrived damaged. How do I report it?",
+    "answer": "Report it within 48 hours of delivery in My Account > Orders > Report an issue, with photos of the package and the item. ShopUNow will offer a replacement or a refund, so keep the packaging until the issue is resolved.",
+    "policy_ref": [
+      "SHP-P4"
+    ],
+    "dataset_version": "2026.1"
+  },
+  {
+    "id": "SHP-07",
+    "department": "shipping",
+    "department_name": "Shipping & Delivery",
+    "audience": "customer",
+    "question": "I received the wrong item in my order. What now?",
+    "answer": "Report the wrong item within 48 hours of delivery in My Account > Orders > Report an issue, with photos of the package and the item. ShopUNow will offer a replacement or a refund.",
+    "policy_ref": [
+      "SHP-P4"
+    ],
+    "dataset_version": "2026.1"
+  },
+  {
+    "id": "SHP-08",
+    "department": "shipping",
+    "department_name": "Shipping & Delivery",
+    "audience": "customer",
+    "question": "How do I return an item, and how long do I have?",
+    "answer": "Most items can be returned within 30 days of delivery if they are unused and have their tags. Innerwear, personalised items and gift cards cannot be returned.",
+    "policy_ref": [
+      "SHP-P5"
+    ],
+    "dataset_version": "2026.1"
+  },
+  {
+    "id": "SHP-09",
+    "department": "shipping",
+    "department_name": "Shipping & Delivery",
+    "audience": "customer",
+    "question": "When will my return be picked up, and when does my refund start?",
+    "answer": "A pickup is scheduled within 2 business days of your return request, and the courier makes up to 3 pickup attempts. Your refund starts only after the returned item reaches the warehouse and passes the quality check; see the Billing refund FAQ for payment timelines.",
+    "policy_ref": [
+      "SHP-P5"
+    ],
+    "dataset_version": "2026.1"
+  },
+  {
+    "id": "SHP-10",
+    "department": "shipping",
+    "department_name": "Shipping & Delivery",
+    "audience": "customer",
+    "question": "Can I change my delivery address after placing an order?",
+    "answer": "Yes, but only before the order is dispatched, from My Account > Orders. After dispatch the address cannot be changed.",
+    "policy_ref": [
+      "SHP-P6"
+    ],
+    "dataset_version": "2026.1"
+  },
+  {
+    "id": "SHP-11",
+    "department": "shipping",
+    "department_name": "Shipping & Delivery",
+    "audience": "customer",
+    "question": "I missed my delivery. Will the courier try again?",
+    "answer": "The courier makes up to 3 delivery attempts. If all attempts fail, the parcel returns to the warehouse and a refund is initiated.",
+    "policy_ref": [
+      "SHP-P7"
+    ],
+    "dataset_version": "2026.1"
+  },
+  {
+    "id": "SHP-12",
+    "department": "shipping",
+    "department_name": "Shipping & Delivery",
+    "audience": "customer",
+    "question": "Do you ship to addresses outside India?",
+    "answer": "No. ShopUNow delivers only within India; international shipping is not available.",
+    "policy_ref": [
+      "SHP-P8"
+    ],
+    "dataset_version": "2026.1"
+  }
+]

@@ -1,0 +1,146 @@
+[
+  {
+    "id": "IT-01",
+    "department": "it",
+    "department_name": "IT Support",
+    "audience": "employee",
+    "question": "How do I reset my ShopUNow ID password?",
+    "answer": "Use the HelpHub self-service \"Reset password\" option. A one-time code is sent to your registered mobile number to confirm the reset.",
+    "policy_ref": [
+      "IT-P2"
+    ],
+    "dataset_version": "2026.1"
+  },
+  {
+    "id": "IT-02",
+    "department": "it",
+    "department_name": "IT Support",
+    "audience": "employee",
+    "question": "My ShopUNow ID account is locked after too many wrong passwords. What can I do?",
+    "answer": "Accounts lock after 5 failed sign-in attempts. The account unlocks automatically after 30 minutes, or immediately if you reset your password through HelpHub self-service.",
+    "policy_ref": [
+      "IT-P2"
+    ],
+    "dataset_version": "2026.1"
+  },
+  {
+    "id": "IT-03",
+    "department": "it",
+    "department_name": "IT Support",
+    "audience": "employee",
+    "question": "What are the rules for a new ShopUNow ID password?",
+    "answer": "Your password must have at least 12 characters, it expires every 90 days, and you cannot reuse any of your last 5 passwords.",
+    "policy_ref": [
+      "IT-P2"
+    ],
+    "dataset_version": "2026.1"
+  },
+  {
+    "id": "IT-04",
+    "department": "it",
+    "department_name": "IT Support",
+    "audience": "employee",
+    "question": "The VPN will not connect when I work from home. How do I fix it?",
+    "answer": "Check your internet connection, restart the ShopUNow VPN client, and confirm that the time in your authenticator app is synchronised. If it still fails, raise a Priority 2 ticket in HelpHub.",
+    "policy_ref": [
+      "IT-P3"
+    ],
+    "dataset_version": "2026.1"
+  },
+  {
+    "id": "IT-05",
+    "department": "it",
+    "department_name": "IT Support",
+    "audience": "employee",
+    "question": "My company laptop has stopped working properly. What should I do?",
+    "answer": "Report the problem in HelpHub and include the laptop's asset tag. If a hardware fault is confirmed, you receive a loaner laptop within 1 business day.",
+    "policy_ref": [
+      "IT-P4"
+    ],
+    "dataset_version": "2026.1"
+  },
+  {
+    "id": "IT-06",
+    "department": "it",
+    "department_name": "IT Support",
+    "audience": "employee",
+    "question": "I have lost my company laptop. Whom do I tell?",
+    "answer": "Report the lost or stolen laptop to IT through HelpHub within 24 hours.",
+    "policy_ref": [
+      "IT-P4"
+    ],
+    "dataset_version": "2026.1"
+  },
+  {
+    "id": "IT-07",
+    "department": "it",
+    "department_name": "IT Support",
+    "audience": "employee",
+    "question": "How do I request new software for my work laptop?",
+    "answer": "Request it in HelpHub under Software Catalog. Pre-approved catalog software is installed within 1 business day; software outside the catalog needs manager and information-security approval and takes up to 5 business days.",
+    "policy_ref": [
+      "IT-P5"
+    ],
+    "dataset_version": "2026.1"
+  },
+  {
+    "id": "IT-08",
+    "department": "it",
+    "department_name": "IT Support",
+    "audience": "employee",
+    "question": "Can I install my own personal software on my company laptop?",
+    "answer": "No. Installing unlicensed or personal software on company devices is not permitted. Request any work software through the HelpHub Software Catalog instead.",
+    "policy_ref": [
+      "IT-P5"
+    ],
+    "dataset_version": "2026.1"
+  },
+  {
+    "id": "IT-09",
+    "department": "it",
+    "department_name": "IT Support",
+    "audience": "employee",
+    "question": "PeoplePortal says \"access denied\" after I sign in. How do I get access?",
+    "answer": "PeoplePortal uses ShopUNow ID single sign-on. If it shows \"access denied\" after you sign in, raise a HelpHub ticket in the Access category.",
+    "policy_ref": [
+      "IT-P6"
+    ],
+    "dataset_version": "2026.1"
+  },
+  {
+    "id": "IT-10",
+    "department": "it",
+    "department_name": "IT Support",
+    "audience": "employee",
+    "question": "When will a new joiner get access to internal systems?",
+    "answer": "New joiners receive ShopUNow ID access to PeoplePortal and other internal applications within 1 working day of joining.",
+    "policy_ref": [
+      "IT-P6"
+    ],
+    "dataset_version": "2026.1"
+  },
+  {
+    "id": "IT-11",
+    "department": "it",
+    "department_name": "IT Support",
+    "audience": "employee",
+    "question": "How do I raise an IT ticket, and how quickly will IT respond?",
+    "answer": "Log a ticket in HelpHub; the service desk works 8 AM to 10 PM IST, 7 days a week. Targets are 30 minutes for Priority 1, 4 hours for Priority 2 and 1 business day for Priority 3. For urgent issues you can also call internal extension 4357 from a ShopUNow desk phone.",
+    "policy_ref": [
+      "IT-P1"
+    ],
+    "dataset_version": "2026.1"
+  },
+  {
+    "id": "IT-12",
+    "department": "it",
+    "department_name": "IT Support",
+    "audience": "employee",
+    "question": "I clicked a link in a suspicious email. What should I do now?",
+    "answer": "Reset your ShopUNow ID password immediately and raise a Priority 1 ticket in HelpHub. In future, report suspicious emails with the \"Report Phish\" button and do not click their links or attachments.",
+    "policy_ref": [
+      "IT-P7"
+    ],
+    "dataset_version": "2026.1"
+  }
+]

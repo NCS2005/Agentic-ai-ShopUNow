@@ -1,0 +1,43 @@
+{
+  "frozen_at_utc": "2026-12-07T08:36:06+00:00",
+  "heldout_count": 30,
+  "heldout_ids": [
+    "E02",
+    "E03",
+    "E05",
+    "E06",
+    "E09",
+    "E10",
+    "E12",
+    "E14",
+    "E15",
+    "E17",
+    "E18",
+    "E19",
+    "E22",
+    "E23",
+    "E24",
+    "E25",
+    "E26",
+    "E28",
+    "E29",
+    "E31",
+    "E32",
+    "E34",
+    "E35",
+    "E36",
+    "E38",
+    "E39",
+    "E41",
+    "E42",
+    "E43",
+    "E44"
+  ],
+  "heldout_sha256": "14873755bae32a8364b9ebdfc7022cf78ef097df77b355518a983f79a385a559",
+  "rule": "Held-out items were frozen before tuning MIN_SIMILARITY or editing prompts/keyword lists. Tuning uses split=dev only. eval/run_eval.py refuses to report held-out metrics if this hash no longer matches.",
+  "tuning_state_at_freeze": {
+    "MIN_SIMILARITY": 0.45,
+    "classifier_prompt": "v1",
+    "keyword_rules": "keyword-rules-v1"
+  }
+}

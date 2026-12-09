@@ -1,0 +1,369 @@
+{
+  "embedder": "sentence-transformers/all-MiniLM-L6-v2|onnx",
+  "eligible_n": 24,
+  "eligible_ids": [
+    "E01",
+    "E03",
+    "E04",
+    "E05",
+    "E06",
+    "E07",
+    "E09",
+    "E10",
+    "E11",
+    "E12",
+    "E18",
+    "E19",
+    "E25",
+    "E26",
+    "E27",
+    "E28",
+    "E30",
+    "E31",
+    "E32",
+    "E33",
+    "E39",
+    "E40",
+    "E42",
+    "E43"
+  ],
+  "C1_retrieval_scope": {
+    "filtered_hit@3": 23,
+    "postfilter_hit@3": 23,
+    "global_hit@3": 23,
+    "postfilter_short_lists": 10,
+    "global_wrong_department_results": 11,
+    "customer_queries": 14,
+    "customer_global_results_from_employee_faqs": 2,
+    "examples_order_matters": [],
+    "probe_example": {
+      "query": "Someone asked for my password and a one-time code by email, is that you?",
+      "audience": "customer",
+      "filtered_billing_top3": [
+        "BIL-12",
+        "BIL-06",
+        "BIL-10"
+      ],
+      "global_top3": [
+        [
+          "IT-01",
+          "it",
+          "employee",
+          0.4172
+        ],
+        [
+          "BIL-12",
+          "billing",
+          "customer",
+          0.3672
+        ],
+        [
+          "IT-02",
+          "it",
+          "employee",
+          0.3351
+        ]
+      ]
+    }
+  },
+  "C2_top1_vs_top3": {
+    "top1_hit": 17,
+    "top3_hit": 23,
+    "rescued_by_top3": [
+      {
+        "id": "E06",
+        "top3": [
+          "SHP-11",
+          "SHP-09",
+          "SHP-08"
+        ],
+        "acceptable": [
+          "SHP-09"
+        ]
+      },
+      {
+        "id": "E07",
+        "top3": [
+          "SHP-06",
+          "SHP-11",
+          "SHP-05"
+        ],
+        "acceptable": [
+          "SHP-05",
+          "SHP-03"
+        ]
+      },
+      {
+        "id": "E18",
+        "top3": [
+          "BIL-10",
+          "BIL-09",
+          "BIL-08"
+        ],
+        "acceptable": [
+          "BIL-07",
+          "BIL-09",
+          "BIL-08"
+        ]
+      },
+      {
+        "id": "E28",
+        "top3": [
+          "HR-02",
+          "HR-04",
+          "HR-12"
+        ],
+        "acceptable": [
+          "HR-04"
+        ]
+      },
+      {
+        "id": "E30",
+        "top3": [
+          "HR-11",
+          "HR-07",
+          "HR-05"
+        ],
+        "acceptable": [
+          "HR-07",
+          "HR-05"
+        ]
+      },
+      {
+        "id": "E32",
+        "top3": [
+          "IT-08",
+          "IT-07",
+          "IT-06"
+        ],
+        "acceptable": [
+          "IT-07"
+        ]
+      }
+    ]
+  },
+  "C3_router": {
+    "rules": {
+      "run_at": "2026-12-09T20:45:18",
+      "metrics_heldout": {
+        "n": 30,
+        "sentiment": {
+          "correct": 30,
+          "total": 30,
+          "accuracy": 1.0
+        },
+        "department": {
+          "correct": 25,
+          "total": 30,
+          "accuracy": 0.833
+        },
+        "branch_end_to_end": {
+          "correct": 28,
+          "total": 30,
+          "accuracy": 0.933
+        },
+        "branch_strict_primary": {
+          "correct": 27,
+          "total": 30,
+          "accuracy": 0.9
+        },
+        "missed_mandatory_escalations": {
+          "count": 0,
+          "of": 10,
+          "ids": []
+        },
+        "unnecessary_escalations": {
+          "count": 2,
+          "of": 20,
+          "ids": [
+            "E26",
+            "E44"
+          ]
+        },
+        "retrieval_oracle_department": {
+          "eligible": 16,
+          "hit@1": 11,
+          "hit@3": 15
+        },
+        "retrieval_after_router": {
+          "eligible": 16,
+          "hit@1": 9,
+          "hit@3": 13,
+          "not_routed_to_rag": [
+            "E26"
+          ],
+          "wrong_department_retrieved": [
+            "E42"
+          ]
+        },
+        "insufficient_evidence": {
+          "expected": 2,
+          "detected": 1,
+          "missed_ids": [
+            "E44"
+          ],
+          "false_insufficient_on_answerable": []
+        },
+        "classifier_sources": {
+          "rules": 30
+        },
+        "latency_ms": {
+          "total_median": 24.1,
+          "total_max": 36.6,
+          "classify_median": 0.2
+        }
+      },
+      "metrics_all": {
+        "n": 44,
+        "sentiment": {
+          "correct": 44,
+          "total": 44,
+          "accuracy": 1.0
+        },
+        "department": {
+          "correct": 36,
+          "total": 44,
+          "accuracy": 0.818
+        },
+        "branch_end_to_end": {
+          "correct": 40,
+          "total": 44,
+          "accuracy": 0.909
+        },
+        "branch_strict_primary": {
+          "correct": 38,
+          "total": 44,
+          "accuracy": 0.864
+        },
+        "missed_mandatory_escalations": {
+          "count": 0,
+          "of": 13,
+          "ids": []
+        },
+        "unnecessary_escalations": {
+          "count": 4,
+          "of": 31,
+          "ids": [
+            "E26",
+            "E27",
+            "E37",
+            "E44"
+          ]
+        },
+        "retrieval_oracle_department": {
+          "eligible": 24,
+          "hit@1": 17,
+          "hit@3": 23
+        },
+        "retrieval_after_router": {
+          "eligible": 24,
+          "hit@1": 14,
+          "hit@3": 20,
+          "not_routed_to_rag": [
+            "E26",
+            "E27"
+          ],
+          "wrong_department_retrieved": [
+            "E42"
+          ]
+        },
+        "insufficient_evidence": {
+          "expected": 4,
+          "detected": 2,
+          "missed_ids": [
+            "E37",
+            "E44"
+          ],
+          "false_insufficient_on_answerable": []
+        },
+        "classifier_sources": {
+          "rules": 44
+        },
+        "latency_ms": {
+          "total_median": 23.9,
+          "total_max": 281.9,
+          "classify_median": 0.2
+        }
+      }
+    },
+    "status": "LLM run not available yet - run: eval\\run_eval.py --router llm"
+  },
+  "C4_embedded_text": {
+    "question_answer_hit@1": 17,
+    "question_only_hit@1": 19,
+    "question_answer_hit@3": 23,
+    "question_only_hit@3": 21,
+    "flips": [
+      {
+        "id": "E11",
+        "query": "Is there a faster delivery option than standard, and what does it cost?",
+        "question_answer": [
+          "SHP-04",
+          "SHP-03",
+          "SHP-10"
+        ],
+        "question_only": [
+          "SHP-03",
+          "SHP-04",
+          "SHP-10"
+        ],
+        "acceptable": [
+          "SHP-04"
+        ]
+      },
+      {
+        "id": "E18",
+        "query": "Has my refund for order 4471 been processed yet?",
+        "question_answer": [
+          "BIL-10",
+          "BIL-09",
+          "BIL-08"
+        ],
+        "question_only": [
+          "BIL-09",
+          "BIL-10",
+          "BIL-08"
+        ],
+        "acceptable": [
+          "BIL-07",
+          "BIL-09",
+          "BIL-08"
+        ]
+      },
+      {
+        "id": "E28",
+        "query": "Thanks HR team! Where do I see how many leave days I still have?",
+        "question_answer": [
+          "HR-02",
+          "HR-04",
+          "HR-12"
+        ],
+        "question_only": [
+          "HR-04",
+          "HR-02",
+          "HR-01"
+        ],
+        "acceptable": [
+          "HR-04"
+        ]
+      },
+      {
+        "id": "E32",
+        "query": "Need Tableau installed on my work laptop, how do I get it?",
+        "question_answer": [
+          "IT-08",
+          "IT-07",
+          "IT-06"
+        ],
+        "question_only": [
+          "IT-07",
+          "IT-06",
+          "IT-08"
+        ],
+        "acceptable": [
+          "IT-07"
+        ]
+      }
+    ]
+  }
+}

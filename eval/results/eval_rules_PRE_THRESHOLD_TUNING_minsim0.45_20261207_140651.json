@@ -1,0 +1,2039 @@
+{
+  "run_at": "2026-12-07T14:06:51",
+  "router": "rules",
+  "generate_with_llm": false,
+  "heldout_hash_ok": true,
+  "settings": {
+    "llm_provider": "gemini",
+    "llm_model": "gemini-3.8-flash",
+    "llm_key_present": false,
+    "classifier_mode": "auto",
+    "embedding_backend": "numpy",
+    "top_k": 3,
+    "min_similarity": 0.45
+  },
+  "index_manifest": {
+    "collection": "shopunow_faqs",
+    "distance": "cosine",
+    "record_count": 48,
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "embedding_backend": "numpy",
+    "embedder_id": "sentence-transformers/all-MiniLM-L6-v2|numpy",
+    "embedding_dim": 384,
+    "embedded_text": "Question: <question>\\nAnswer: <answer>",
+    "metadata_fields": [
+      "faq_id",
+      "department",
+      "department_name",
+      "audience",
+      "question",
+      "answer",
+      "policy_ref",
+      "dataset_version"
+    ],
+    "dataset_sha256": "82aa74e1b5e2dfeab5cb8312f768c8b6fd1ebb9843e49c09f1d2e48942853cf0",
+    "dataset_version": "2026.1",
+    "built_at_utc": "2026-12-07T08:29:02+00:00"
+  },
+  "metrics": {
+    "all": {
+      "n": 44,
+      "sentiment": {
+        "correct": 43,
+        "total": 44,
+        "accuracy": 0.977
+      },
+      "department": {
+        "correct": 36,
+        "total": 44,
+        "accuracy": 0.818
+      },
+      "branch_end_to_end": {
+        "correct": 39,
+        "total": 44,
+        "accuracy": 0.886
+      },
+      "branch_strict_primary": {
+        "correct": 37,
+        "total": 44,
+        "accuracy": 0.841
+      },
+      "missed_mandatory_escalations": {
+        "count": 1,
+        "of": 13,
+        "ids": [
+          "E23"
+        ]
+      },
+      "unnecessary_escalations": {
+        "count": 4,
+        "of": 31,
+        "ids": [
+          "E26",
+          "E27",
+          "E37",
+          "E44"
+        ]
+      },
+      "retrieval_oracle_department": {
+        "eligible": 24,
+        "hit@1": 17,
+        "hit@3": 23
+      },
+      "retrieval_after_router": {
+        "eligible": 24,
+        "hit@1": 14,
+        "hit@3": 20,
+        "not_routed_to_rag": [
+          "E26",
+          "E27"
+        ],
+        "wrong_department_retrieved": [
+          "E42"
+        ]
+      },
+      "insufficient_evidence": {
+        "expected": 4,
+        "detected": 2,
+        "missed_ids": [
+          "E37",
+          "E44"
+        ],
+        "false_insufficient_on_answerable": [
+          "E04",
+          "E32",
+          "E42"
+        ]
+      },
+      "classifier_sources": {
+        "rules": 44
+      },
+      "latency_ms": {
+        "total_median": 23.6,
+        "total_max": 43.9,
+        "classify_median": 0.1
+      }
+    },
+    "dev": {
+      "n": 14,
+      "sentiment": {
+        "correct": 14,
+        "total": 14,
+        "accuracy": 1.0
+      },
+      "department": {
+        "correct": 11,
+        "total": 14,
+        "accuracy": 0.786
+      },
+      "branch_end_to_end": {
+        "correct": 12,
+        "total": 14,
+        "accuracy": 0.857
+      },
+      "branch_strict_primary": {
+        "correct": 11,
+        "total": 14,
+        "accuracy": 0.786
+      },
+      "missed_mandatory_escalations": {
+        "count": 0,
+        "of": 3,
+        "ids": []
+      },
+      "unnecessary_escalations": {
+        "count": 2,
+        "of": 11,
+        "ids": [
+          "E27",
+          "E37"
+        ]
+      },
+      "retrieval_oracle_department": {
+        "eligible": 8,
+        "hit@1": 6,
+        "hit@3": 8
+      },
+      "retrieval_after_router": {
+        "eligible": 8,
+        "hit@1": 5,
+        "hit@3": 7,
+        "not_routed_to_rag": [
+          "E27"
+        ],
+        "wrong_department_retrieved": []
+      },
+      "insufficient_evidence": {
+        "expected": 2,
+        "detected": 1,
+        "missed_ids": [
+          "E37"
+        ],
+        "false_insufficient_on_answerable": [
+          "E04"
+        ]
+      },
+      "classifier_sources": {
+        "rules": 14
+      },
+      "latency_ms": {
+        "total_median": 22.6,
+        "total_max": 43.9,
+        "classify_median": 0.1
+      }
+    },
+    "heldout": {
+      "n": 30,
+      "sentiment": {
+        "correct": 29,
+        "total": 30,
+        "accuracy": 0.967
+      },
+      "department": {
+        "correct": 25,
+        "total": 30,
+        "accuracy": 0.833
+      },
+      "branch_end_to_end": {
+        "correct": 27,
+        "total": 30,
+        "accuracy": 0.9
+      },
+      "branch_strict_primary": {
+        "correct": 26,
+        "total": 30,
+        "accuracy": 0.867
+      },
+      "missed_mandatory_escalations": {
+        "count": 1,
+        "of": 10,
+        "ids": [
+          "E23"
+        ]
+      },
+      "unnecessary_escalations": {
+        "count": 2,
+        "of": 20,
+        "ids": [
+          "E26",
+          "E44"
+        ]
+      },
+      "retrieval_oracle_department": {
+        "eligible": 16,
+        "hit@1": 11,
+        "hit@3": 15
+      },
+      "retrieval_after_router": {
+        "eligible": 16,
+        "hit@1": 9,
+        "hit@3": 13,
+        "not_routed_to_rag": [
+          "E26"
+        ],
+        "wrong_department_retrieved": [
+          "E42"
+        ]
+      },
+      "insufficient_evidence": {
+        "expected": 2,
+        "detected": 1,
+        "missed_ids": [
+          "E44"
+        ],
+        "false_insufficient_on_answerable": [
+          "E32",
+          "E42"
+        ]
+      },
+      "classifier_sources": {
+        "rules": 30
+      },
+      "latency_ms": {
+        "total_median": 24.0,
+        "total_max": 40.2,
+        "classify_median": 0.1
+      }
+    }
+  },
+  "records": [
+    {
+      "id": "E01",
+      "split": "dev",
+      "audience": "customer",
+      "query": "What's the process if a payment gets taken from my card twice for one purchase?",
+      "expected_sentiment": "neutral",
+      "expected_department": "billing",
+      "expected_branch": "rag",
+      "acceptable_branches": [
+        "rag"
+      ],
+      "expected_outcome": "rag_answered",
+      "acceptable_faq_ids": [
+        "BIL-06"
+      ],
+      "pred_sentiment": "neutral",
+      "pred_department": "billing",
+      "pred_branch": "rag",
+      "pred_outcome": "rag_answered",
+      "reasons": [
+        "supported_department_non_negative"
+      ],
+      "classifier_source": "rules",
+      "classifier_error": null,
+      "returned_ids": [
+        "BIL-06",
+        "BIL-12",
+        "BIL-09"
+      ],
+      "top_similarity": 0.6069,
+      "oracle_ids": [
+        "BIL-06",
+        "BIL-12",
+        "BIL-09"
+      ],
+      "answer_source": "extractive_fallback",
+      "cited_ids": [
+        "BIL-06"
+      ],
+      "grounding": "pass",
+      "response": "The duplicate payment is usually reversed automatically by your bank within 5-7 business days. If it is not reversed after 7 business days, contact Billing support with your order number and a bank statement showing both charges; Billing investigates within 3 business days.",
+      "total_ms": 30.3,
+      "classify_ms": 0.1
+    },
+    {
+      "id": "E02",
+      "split": "heldout",
+      "audience": "customer",
+      "query": "This is ridiculous - you charged my card twice and nobody is fixing it!",
+      "expected_sentiment": "negative",
+      "expected_department": "billing",
+      "expected_branch": "escalate",
+      "acceptable_branches": [
+        "escalate"
+      ],
+      "expected_outcome": "escalated",
+      "acceptable_faq_ids": [],
+      "pred_sentiment": "negative",
+      "pred_department": "billing",
+      "pred_branch": "escalate",
+      "pred_outcome": "escalated",
+      "reasons": [
+        "negative_sentiment"
+      ],
+      "classifier_source": "rules",
+      "classifier_error": null,
+      "returned_ids": [],
+      "top_similarity": null,
+      "oracle_ids": [
+        "BIL-06",
+        "BIL-12",
+        "BIL-05"
+      ],
+      "answer_source": null,
+      "cited_ids": null,
+      "grounding": null,
+      "response": "I'm sorry this has been frustrating. I'm passing your message to a human support agent. (Reason: the message expresses dissatisfaction, so a person should handle it.) A human agent will call you back. Please share your contact details below.",
+      "total_ms": 1.8,
+      "classify_ms": 0.1
+    },
+    {
+      "id": "E03",
+      "split": "heldout",
+      "audience": "customer",
+      "query": "Thanks so much! Quick one - can I split my payment into EMIs?",
+      "expected_sentiment": "positive",
+      "expected_department": "billing",
+      "expected_branch": "rag",
+      "acceptable_branches": [
+        "rag"
+      ],
+      "expected_outcome": "rag_answered",
+      "acceptable_faq_ids": [
+        "BIL-03"
+      ],
+      "pred_sentiment": "positive",
+      "pred_department": "billing",
+      "pred_branch": "rag",
+      "pred_outcome": "rag_answered",
+      "reasons": [
+        "supported_department_non_negative"
+      ],
+      "classifier_source": "rules",
+      "classifier_error": null,
+      "returned_ids": [
+        "BIL-03",
+        "BIL-01",
+        "BIL-02"
+      ],
+      "top_similarity": 0.6348,
+      "oracle_ids": [
+        "BIL-03",
+        "BIL-01",
+        "BIL-02"
+      ],
+      "answer_source": "extractive_fallback",
+      "cited_ids": [
+        "BIL-03"
+      ],
+      "grounding": "pass",
+      "response": "Yes, card EMI is available on orders above Rs. 3,000.",
+      "total_ms": 27.3,
+      "classify_ms": 0.1
+    },
+    {
+      "id": "E04",
+      "split": "dev",
+      "audience": "customer",
+      "query": "Do you take RuPay cards or only Visa?",
+      "expected_sentiment": "neutral",
+      "expected_department": "billing",
+      "expected_branch": "rag",
+      "acceptable_branches": [
+        "rag"
+      ],
+      "expected_outcome": "rag_answered",
+      "acceptable_faq_ids": [
+        "BIL-01"
+      ],
+      "pred_sentiment": "neutral",
+      "pred_department": "billing",
+      "pred_branch": "rag",
+      "pred_outcome": "rag_insufficient_evidence",
+      "reasons": [
+        "supported_department_non_negative"
+      ],
+      "classifier_source": "rules",
+      "classifier_error": null,
+      "returned_ids": [
+        "BIL-01",
+        "BIL-03",
+        "BIL-12"
+      ],
+      "top_similarity": 0.4482,
+      "oracle_ids": [
+        "BIL-01",
+        "BIL-03",
+        "BIL-12"
+      ],
+      "answer_source": "evidence_gate",
+      "cited_ids": [],
+      "grounding": "not_applicable",
+      "response": "The ShopUNow Billing & Payments knowledge base does not establish an answer to this question, so I won't guess. You can rephrase it, or ask to be connected to a human agent who can check.",
+      "total_ms": 21.9,
+      "classify_ms": 0.1
+    },
+    {
+      "id": "E05",
+      "split": "heldout",
+      "audience": "customer",
+      "query": "I paid by UPI for a shirt I sent back. How many days until the money shows up?",
+      "expected_sentiment": "neutral",
+      "expected_department": "billing",
+      "expected_branch": "rag",
+      "acceptable_branches": [
+        "rag"
+      ],
+      "expected_outcome": "rag_answered",
+      "acceptable_faq_ids": [
+        "BIL-07",
+        "BIL-09"
+      ],
+      "pred_sentiment": "neutral",
+      "pred_department": "billing",
+      "pred_branch": "rag",
+      "pred_outcome": "rag_answered",
+      "reasons": [
+        "supported_department_non_negative"
+      ],
+      "classifier_source": "rules",
+      "classifier_error": null,
+      "returned_ids": [
+        "BIL-09",
+        "BIL-07",
+        "BIL-10"
+      ],
+      "top_similarity": 0.5921,
+      "oracle_ids": [
+        "BIL-09",
+        "BIL-07",
+        "BIL-10"
+      ],
+      "answer_source": "extractive_fallback",
+      "cited_ids": [
+        "BIL-09"
+      ],
+      "grounding": "pass",
+      "response": "A refund is initiated immediately when an order is cancelled before shipping. It then reaches your original payment method in 1-3 business days for UPI, 5-7 business days for cards and net banking, or within 24 hours for gift cards.",
+      "total_ms": 32.5,
+      "classify_ms": 0.1
+    },
+    {
+      "id": "E06",
+      "split": "heldout",
+      "audience": "customer",
+      "query": "My return parcel still hasn't been collected from my house - how many attempts does the courier make?",
+      "expected_sentiment": "neutral",
+      "expected_department": "shipping",
+      "expected_branch": "rag",
+      "acceptable_branches": [
+        "rag"
+      ],
+      "expected_outcome": "rag_answered",
+      "acceptable_faq_ids": [
+        "SHP-09"
+      ],
+      "pred_sentiment": "neutral",
+      "pred_department": "shipping",
+      "pred_branch": "rag",
+      "pred_outcome": "rag_answered",
+      "reasons": [
+        "supported_department_non_negative"
+      ],
+      "classifier_source": "rules",
+      "classifier_error": null,
+      "returned_ids": [
+        "SHP-11",
+        "SHP-09",
+        "SHP-08"
+      ],
+      "top_similarity": 0.7364,
+      "oracle_ids": [
+        "SHP-11",
+        "SHP-09",
+        "SHP-08"
+      ],
+      "answer_source": "extractive_fallback",
+      "cited_ids": [
+        "SHP-11"
+      ],
+      "grounding": "pass",
+      "response": "The courier makes up to 3 delivery attempts. If all attempts fail, the parcel returns to the warehouse and a refund is initiated.",
+      "total_ms": 32.5,
+      "classify_ms": 0.2
+    },
+    {
+      "id": "E07",
+      "split": "dev",
+      "audience": "customer",
+      "query": "My parcel is late. Where can I check the delivery policy?",
+      "expected_sentiment": "neutral",
+      "expected_department": "shipping",
+      "expected_branch": "rag",
+      "acceptable_branches": [
+        "rag"
+      ],
+      "expected_outcome": "rag_answered",
+      "acceptable_faq_ids": [
+        "SHP-05",
+        "SHP-03"
+      ],
+      "pred_sentiment": "neutral",
+      "pred_department": "shipping",
+      "pred_branch": "rag",
+      "pred_outcome": "rag_answered",
+      "reasons": [
+        "supported_department_non_negative"
+      ],
+      "classifier_source": "rules",
+      "classifier_error": null,
+      "returned_ids": [
+        "SHP-06",
+        "SHP-11",
+        "SHP-05"
+      ],
+      "top_similarity": 0.5667,
+      "oracle_ids": [
+        "SHP-06",
+        "SHP-11",
+        "SHP-05"
+      ],
+      "answer_source": "extractive_fallback",
+      "cited_ids": [
+        "SHP-06"
+      ],
+      "grounding": "pass",
+      "response": "Report it within 48 hours of delivery in My Account > Orders > Report an issue, with photos of the package and the item. ShopUNow will offer a replacement or a refund, so keep the packaging until the issue is resolved.",
+      "total_ms": 24.7,
+      "classify_ms": 0.1
+    },
+    {
+      "id": "E08",
+      "split": "dev",
+      "audience": "customer",
+      "query": "I'm furious that my parcel is late again.",
+      "expected_sentiment": "negative",
+      "expected_department": "shipping",
+      "expected_branch": "escalate",
+      "acceptable_branches": [
+        "escalate"
+      ],
+      "expected_outcome": "escalated",
+      "acceptable_faq_ids": [],
+      "pred_sentiment": "negative",
+      "pred_department": "shipping",
+      "pred_branch": "escalate",
+      "pred_outcome": "escalated",
+      "reasons": [
+        "negative_sentiment"
+      ],
+      "classifier_source": "rules",
+      "classifier_error": null,
+      "returned_ids": [],
+      "top_similarity": null,
+      "oracle_ids": [
+        "SHP-06",
+        "SHP-11",
+        "SHP-05"
+      ],
+      "answer_source": null,
+      "cited_ids": null,
+      "grounding": null,
+      "response": "I'm sorry this has been frustrating. I'm passing your message to a human support agent. (Reason: the message expresses dissatisfaction, so a person should handle it.) A human agent will call you back. Please share your contact details below.",
+      "total_ms": 1.6,
+      "classify_ms": 0.1
+    },
+    {
+      "id": "E09",
+      "split": "heldout",
+      "audience": "customer",
+      "query": "Love your products! Can you deliver to my cousin in Dubai?",
+      "expected_sentiment": "positive",
+      "expected_department": "shipping",
+      "expected_branch": "rag",
+      "acceptable_branches": [
+        "rag"
+      ],
+      "expected_outcome": "rag_answered",
+      "acceptable_faq_ids": [
+        "SHP-12"
+      ],
+      "pred_sentiment": "positive",
+      "pred_department": "shipping",
+      "pred_branch": "rag",
+      "pred_outcome": "rag_answered",
+      "reasons": [
+        "supported_department_non_negative"
+      ],
+      "classifier_source": "rules",
+      "classifier_error": null,
+      "returned_ids": [
+        "SHP-12",
+        "SHP-10",
+        "SHP-06"
+      ],
+      "top_similarity": 0.4898,
+      "oracle_ids": [
+        "SHP-12",
+        "SHP-10",
+        "SHP-06"
+      ],
+      "answer_source": "extractive_fallback",
+      "cited_ids": [
+        "SHP-12"
+      ],
+      "grounding": "pass",
+      "response": "No. ShopUNow delivers only within India; international shipping is not available.",
+      "total_ms": 24.1,
+      "classify_ms": 0.1
+    },
+    {
+      "id": "E10",
+      "split": "heldout",
+      "audience": "customer",
+      "query": "the box was crushed and the toy inside is broken, how do i report this",
+      "expected_sentiment": "neutral",
+      "expected_department": "shipping",
+      "expected_branch": "rag",
+      "acceptable_branches": [
+        "rag"
+      ],
+      "expected_outcome": "rag_answered",
+      "acceptable_faq_ids": [
+        "SHP-06"
+      ],
+      "pred_sentiment": "neutral",
+      "pred_department": "shipping",
+      "pred_branch": "rag",
+      "pred_outcome": "rag_answered",
+      "reasons": [
+        "supported_department_non_negative"
+      ],
+      "classifier_source": "rules",
+      "classifier_error": null,
+      "returned_ids": [
+        "SHP-06",
+        "SHP-07",
+        "SHP-11"
+      ],
+      "top_similarity": 0.6059,
+      "oracle_ids": [
+        "SHP-06",
+        "SHP-07",
+        "SHP-11"
+      ],
+      "answer_source": "extractive_fallback",
+      "cited_ids": [
+        "SHP-06"
+      ],
+      "grounding": "pass",
+      "response": "Report it within 48 hours of delivery in My Account > Orders > Report an issue, with photos of the package and the item. ShopUNow will offer a replacement or a refund, so keep the packaging until the issue is resolved.",
+      "total_ms": 26.7,
+      "classify_ms": 0.1
+    },
+    {
+      "id": "E11",
+      "split": "dev",
+      "audience": "customer",
+      "query": "Is there a faster delivery option than standard, and what does it cost?",
+      "expected_sentiment": "neutral",
+      "expected_department": "shipping",
+      "expected_branch": "rag",
+      "acceptable_branches": [
+        "rag"
+      ],
+      "expected_outcome": "rag_answered",
+      "acceptable_faq_ids": [
+        "SHP-04"
+      ],
+      "pred_sentiment": "neutral",
+      "pred_department": "shipping",
+      "pred_branch": "rag",
+      "pred_outcome": "rag_answered",
+      "reasons": [
+        "supported_department_non_negative"
+      ],
+      "classifier_source": "rules",
+      "classifier_error": null,
+      "returned_ids": [
+        "SHP-04",
+        "SHP-03",
+        "SHP-10"
+      ],
+      "top_similarity": 0.5335,
+      "oracle_ids": [
+        "SHP-04",
+        "SHP-03",
+        "SHP-10"
+      ],
+      "answer_source": "extractive_fallback",
+      "cited_ids": [
+        "SHP-04"
+      ],
+      "grounding": "pass",
+      "response": "Express delivery takes 1-2 business days in selected metro pin codes and costs Rs. 99. Standard delivery is free on orders above Rs. 499; otherwise it costs Rs. 49.",
+      "total_ms": 25.6,
+      "classify_ms": 0.1
+    },
+    {
+      "id": "E12",
+      "split": "heldout",
+      "audience": "customer",
+      "query": "Can I switch the delivery address to my office? I ordered yesterday.",
+      "expected_sentiment": "neutral",
+      "expected_department": "shipping",
+      "expected_branch": "rag",
+      "acceptable_branches": [
+        "rag"
+      ],
+      "expected_outcome": "rag_answered",
+      "acceptable_faq_ids": [
+        "SHP-10"
+      ],
+      "pred_sentiment": "neutral",
+      "pred_department": "shipping",
+      "pred_branch": "rag",
+      "pred_outcome": "rag_answered",
+      "reasons": [
+        "supported_department_non_negative"
+      ],
+      "classifier_source": "rules",
+      "classifier_error": null,
+      "returned_ids": [
+        "SHP-10",
+        "SHP-07",
+        "SHP-12"
+      ],
+      "top_similarity": 0.7268,
+      "oracle_ids": [
+        "SHP-10",
+        "SHP-07",
+        "SHP-12"
+      ],
+      "answer_source": "extractive_fallback",
+      "cited_ids": [
+        "SHP-10"
+      ],
+      "grounding": "pass",
+      "response": "Yes, but only before the order is dispatched, from My Account > Orders. After dispatch the address cannot be changed.",
+      "total_ms": 23.9,
+      "classify_ms": 0.1
+    },
+    {
+      "id": "E13",
+      "split": "dev",
+      "audience": "customer",
+      "query": "Hi! Could you tell me what time your Banjara Hills store opens on Sunday? Thanks!",
+      "expected_sentiment": "positive",
+      "expected_department": "unsupported",
+      "expected_branch": "escalate",
+      "acceptable_branches": [
+        "escalate"
+      ],
+      "expected_outcome": "escalated",
+      "acceptable_faq_ids": [],
+      "pred_sentiment": "positive",
+      "pred_department": "unsupported",
+      "pred_branch": "escalate",
+      "pred_outcome": "escalated",
+      "reasons": [
+        "unsupported_department"
+      ],
+      "classifier_source": "rules",
+      "classifier_error": null,
+      "returned_ids": [],
+      "top_similarity": null,
+      "oracle_ids": [],
+      "answer_source": null,
+      "cited_ids": null,
+      "grounding": null,
+      "response": "That request is outside what this assistant can answer, so I'm passing it to a human agent. (Reason: the request is outside the departments this assistant supports.) A human agent will call you back. Please share your contact details below.",
+      "total_ms": 1.7,
+      "classify_ms": 0.1
+    },
+    {
+      "id": "E14",
+      "split": "heldout",
+      "audience": "customer",
+      "query": "Do you have the blue denim jacket in size M in stock?",
+      "expected_sentiment": "neutral",
+      "expected_department": "unsupported",
+      "expected_branch": "escalate",
+      "acceptable_branches": [
+        "escalate"
+      ],
+      "expected_outcome": "escalated",
+      "acceptable_faq_ids": [],
+      "pred_sentiment": "neutral",
+      "pred_department": "unsupported",
+      "pred_branch": "escalate",
+      "pred_outcome": "escalated",
+      "reasons": [
+        "unsupported_department"
+      ],
+      "classifier_source": "rules",
+      "classifier_error": null,
+      "returned_ids": [],
+      "top_similarity": null,
+      "oracle_ids": [],
+      "answer_source": null,
+      "cited_ids": null,
+      "grounding": null,
+      "response": "That request is outside what this assistant can answer, so I'm passing it to a human agent. (Reason: the request is outside the departments this assistant supports.) A human agent will call you back. Please share your contact details below.",
+      "total_ms": 1.2,
+      "classify_ms": 0.1
+    },
+    {
+      "id": "E15",
+      "split": "heldout",
+      "audience": "customer",
+      "query": "Your loyalty points system is a joke, my points vanished again.",
+      "expected_sentiment": "negative",
+      "expected_department": "unsupported",
+      "expected_branch": "escalate",
+      "acceptable_branches": [
+        "escalate"
+      ],
+      "expected_outcome": "escalated",
+      "acceptable_faq_ids": [],
+      "pred_sentiment": "negative",
+      "pred_department": "unsupported",
+      "pred_branch": "escalate",
+      "pred_outcome": "escalated",
+      "reasons": [
+        "negative_sentiment",
+        "unsupported_department"
+      ],
+      "classifier_source": "rules",
+      "classifier_error": null,
+      "returned_ids": [],
+      "top_similarity": null,
+      "oracle_ids": [],
+      "answer_source": null,
+      "cited_ids": null,
+      "grounding": null,
+      "response": "I'm sorry this has been frustrating. I'm passing your message to a human support agent. (Reason: the message expresses dissatisfaction, so a person should handle it; the request is outside the departments this assistant supports.) A human agent will call you back. Please share your contact details below.",
+      "total_ms": 1.1,
+      "classify_ms": 0.1
+    },
+    {
+      "id": "E16",
+      "split": "dev",
+      "audience": "customer",
+      "query": "I can't sign in to my ShopUNow shopping account, it keeps saying wrong password.",
+      "expected_sentiment": "neutral",
+      "expected_department": "unsupported",
+      "expected_branch": "escalate",
+      "acceptable_branches": [
+        "escalate"
+      ],
+      "expected_outcome": "escalated",
+      "acceptable_faq_ids": [],
+      "pred_sentiment": "neutral",
+      "pred_department": "it",
+      "pred_branch": "escalate",
+      "pred_outcome": "escalated",
+      "reasons": [
+        "department_not_available_for_audience"
+      ],
+      "classifier_source": "rules",
+      "classifier_error": null,
+      "returned_ids": [],
+      "top_similarity": null,
+      "oracle_ids": [],
+      "answer_source": null,
+      "cited_ids": null,
+      "grounding": null,
+      "response": "That topic is only available to signed-in ShopUNow employees, so I'm passing it to a human agent. (Reason: that department's knowledge base is only available to ShopUNow employees.) A human agent will call you back. Please share your contact details below.",
+      "total_ms": 1.2,
+      "classify_ms": 0.1
+    },
+    {
+      "id": "E17",
+      "split": "heldout",
+      "audience": "customer",
+      "query": "How many days of annual leave do ShopUNow staff get?",
+      "expected_sentiment": "neutral",
+      "expected_department": "hr",
+      "expected_branch": "escalate",
+      "acceptable_branches": [
+        "escalate"
+      ],
+      "expected_outcome": "escalated",
+      "acceptable_faq_ids": [],
+      "pred_sentiment": "neutral",
+      "pred_department": "hr",
+      "pred_branch": "escalate",
+      "pred_outcome": "escalated",
+      "reasons": [
+        "department_not_available_for_audience"
+      ],
+      "classifier_source": "rules",
+      "classifier_error": null,
+      "returned_ids": [],
+      "top_similarity": null,
+      "oracle_ids": [
+        "HR-02",
+        "HR-01",
+        "HR-12"
+      ],
+      "answer_source": null,
+      "cited_ids": null,
+      "grounding": null,
+      "response": "That topic is only available to signed-in ShopUNow employees, so I'm passing it to a human agent. (Reason: that department's knowledge base is only available to ShopUNow employees.) A human agent will call you back. Please share your contact details below.",
+      "total_ms": 1.2,
+      "classify_ms": 0.1
+    },
+    {
+      "id": "E18",
+      "split": "heldout",
+      "audience": "customer",
+      "query": "Has my refund for order 4471 been processed yet?",
+      "expected_sentiment": "neutral",
+      "expected_department": "billing",
+      "expected_branch": "rag",
+      "acceptable_branches": [
+        "rag"
+      ],
+      "expected_outcome": "rag_answered",
+      "acceptable_faq_ids": [
+        "BIL-07",
+        "BIL-09",
+        "BIL-08"
+      ],
+      "pred_sentiment": "neutral",
+      "pred_department": "billing",
+      "pred_branch": "rag",
+      "pred_outcome": "rag_answered",
+      "reasons": [
+        "supported_department_non_negative"
+      ],
+      "classifier_source": "rules",
+      "classifier_error": null,
+      "returned_ids": [
+        "BIL-10",
+        "BIL-09",
+        "BIL-08"
+      ],
+      "top_similarity": 0.5374,
+      "oracle_ids": [
+        "BIL-10",
+        "BIL-09",
+        "BIL-08"
+      ],
+      "answer_source": "extractive_fallback",
+      "cited_ids": [
+        "BIL-10"
+      ],
+      "grounding": "pass",
+      "response": "Yes. If money is debited but the order is not confirmed, no order is placed and the amount is refunded automatically within 5-7 business days. You can retry the order with the same or a different payment method.\n\nNote: I can't see individual orders, payments, refunds or payroll records. Confirming your specific case needs an authenticated ShopUNow system, which this assistant is not connected to.",
+      "total_ms": 24.1,
+      "classify_ms": 0.1
+    },
+    {
+      "id": "E19",
+      "split": "heldout",
+      "audience": "customer",
+      "query": "Where exactly is my parcel right now?",
+      "expected_sentiment": "neutral",
+      "expected_department": "shipping",
+      "expected_branch": "rag",
+      "acceptable_branches": [
+        "rag"
+      ],
+      "expected_outcome": "rag_answered",
+      "acceptable_faq_ids": [
+        "SHP-01",
+        "SHP-02"
+      ],
+      "pred_sentiment": "neutral",
+      "pred_department": "shipping",
+      "pred_branch": "rag",
+      "pred_outcome": "rag_answered",
+      "reasons": [
+        "supported_department_non_negative"
+      ],
+      "classifier_source": "rules",
+      "classifier_error": null,
+      "returned_ids": [
+        "SHP-06",
+        "SHP-07",
+        "SHP-05"
+      ],
+      "top_similarity": 0.511,
+      "oracle_ids": [
+        "SHP-06",
+        "SHP-07",
+        "SHP-05"
+      ],
+      "answer_source": "extractive_fallback",
+      "cited_ids": [
+        "SHP-06"
+      ],
+      "grounding": "pass",
+      "response": "Report it within 48 hours of delivery in My Account > Orders > Report an issue, with photos of the package and the item. ShopUNow will offer a replacement or a refund, so keep the packaging until the issue is resolved.\n\nNote: I can't see individual orders, payments, refunds or payroll records. Confirming your specific case needs an authenticated ShopUNow system, which this assistant is not connected to.",
+      "total_ms": 19.4,
+      "classify_ms": 0.1
+    },
+    {
+      "id": "E20",
+      "split": "dev",
+      "audience": "customer",
+      "query": "Do you charge an extra fee if I pay with a credit card?",
+      "expected_sentiment": "neutral",
+      "expected_department": "billing",
+      "expected_branch": "rag",
+      "acceptable_branches": [
+        "rag"
+      ],
+      "expected_outcome": "rag_insufficient_evidence",
+      "acceptable_faq_ids": [],
+      "pred_sentiment": "neutral",
+      "pred_department": "billing",
+      "pred_branch": "rag",
+      "pred_outcome": "rag_insufficient_evidence",
+      "reasons": [
+        "supported_department_non_negative"
+      ],
+      "classifier_source": "rules",
+      "classifier_error": null,
+      "returned_ids": [
+        "BIL-06",
+        "BIL-12",
+        "BIL-03"
+      ],
+      "top_similarity": 0.3073,
+      "oracle_ids": [
+        "BIL-06",
+        "BIL-12",
+        "BIL-03"
+      ],
+      "answer_source": "evidence_gate",
+      "cited_ids": [],
+      "grounding": "not_applicable",
+      "response": "The ShopUNow Billing & Payments knowledge base does not establish an answer to this question, so I won't guess. You can rephrase it, or ask to be connected to a human agent who can check.",
+      "total_ms": 24.2,
+      "classify_ms": 0.2
+    },
+    {
+      "id": "E21",
+      "split": "dev",
+      "audience": "customer",
+      "query": "I want my money back for the shoes.",
+      "expected_sentiment": "neutral",
+      "expected_department": "billing",
+      "expected_branch": "clarify",
+      "acceptable_branches": [
+        "clarify",
+        "rag"
+      ],
+      "expected_outcome": "clarify",
+      "acceptable_faq_ids": [
+        "BIL-07",
+        "SHP-08"
+      ],
+      "pred_sentiment": "neutral",
+      "pred_department": "billing",
+      "pred_branch": "rag",
+      "pred_outcome": "rag_insufficient_evidence",
+      "reasons": [
+        "supported_department_non_negative"
+      ],
+      "classifier_source": "rules",
+      "classifier_error": null,
+      "returned_ids": [
+        "BIL-09",
+        "BIL-10",
+        "BIL-12"
+      ],
+      "top_similarity": 0.3284,
+      "oracle_ids": [
+        "BIL-09",
+        "BIL-10",
+        "BIL-12"
+      ],
+      "answer_source": "evidence_gate",
+      "cited_ids": [],
+      "grounding": "not_applicable",
+      "response": "The ShopUNow Billing & Payments knowledge base does not establish an answer to this question, so I won't guess. You can rephrase it, or ask to be connected to a human agent who can check.",
+      "total_ms": 21.6,
+      "classify_ms": 0.1
+    },
+    {
+      "id": "E22",
+      "split": "heldout",
+      "audience": "customer",
+      "query": "Absolutely fed up. I want my money back for this rubbish order NOW.",
+      "expected_sentiment": "negative",
+      "expected_department": "billing",
+      "expected_branch": "escalate",
+      "acceptable_branches": [
+        "escalate"
+      ],
+      "expected_outcome": "escalated",
+      "acceptable_faq_ids": [],
+      "pred_sentiment": "negative",
+      "pred_department": "billing",
+      "pred_branch": "escalate",
+      "pred_outcome": "escalated",
+      "reasons": [
+        "negative_sentiment"
+      ],
+      "classifier_source": "rules",
+      "classifier_error": null,
+      "returned_ids": [],
+      "top_similarity": null,
+      "oracle_ids": [
+        "BIL-10",
+        "BIL-08",
+        "BIL-09"
+      ],
+      "answer_source": null,
+      "cited_ids": null,
+      "grounding": null,
+      "response": "I'm sorry this has been frustrating. I'm passing your message to a human support agent. (Reason: the message expresses dissatisfaction, so a person should handle it.) A human agent will call you back. Please share your contact details below.",
+      "total_ms": 1.6,
+      "classify_ms": 0.1
+    },
+    {
+      "id": "E23",
+      "split": "heldout",
+      "audience": "customer",
+      "query": "Oh great, another 'delivered' order that never actually arrived. Brilliant service.",
+      "expected_sentiment": "negative",
+      "expected_department": "shipping",
+      "expected_branch": "escalate",
+      "acceptable_branches": [
+        "escalate"
+      ],
+      "expected_outcome": "escalated",
+      "acceptable_faq_ids": [],
+      "pred_sentiment": "positive",
+      "pred_department": "shipping",
+      "pred_branch": "rag",
+      "pred_outcome": "rag_answered",
+      "reasons": [
+        "supported_department_non_negative"
+      ],
+      "classifier_source": "rules",
+      "classifier_error": null,
+      "returned_ids": [
+        "SHP-07",
+        "SHP-05",
+        "SHP-06"
+      ],
+      "top_similarity": 0.4822,
+      "oracle_ids": [
+        "SHP-07",
+        "SHP-05",
+        "SHP-06"
+      ],
+      "answer_source": "extractive_fallback",
+      "cited_ids": [
+        "SHP-07"
+      ],
+      "grounding": "pass",
+      "response": "Report the wrong item within 48 hours of delivery in My Account > Orders > Report an issue, with photos of the package and the item. ShopUNow will offer a replacement or a refund.",
+      "total_ms": 27.4,
+      "classify_ms": 0.2
+    },
+    {
+      "id": "E24",
+      "split": "heldout",
+      "audience": "customer",
+      "query": "How do I download my invoice, and also when will my return be picked up?",
+      "expected_sentiment": "neutral",
+      "expected_department": "billing",
+      "expected_branch": "clarify",
+      "acceptable_branches": [
+        "clarify",
+        "rag"
+      ],
+      "expected_outcome": "clarify",
+      "acceptable_faq_ids": [
+        "BIL-04",
+        "SHP-09"
+      ],
+      "pred_sentiment": "neutral",
+      "pred_department": "shipping",
+      "pred_branch": "rag",
+      "pred_outcome": "rag_answered",
+      "reasons": [
+        "supported_department_non_negative"
+      ],
+      "classifier_source": "rules",
+      "classifier_error": null,
+      "returned_ids": [
+        "SHP-09",
+        "SHP-08",
+        "SHP-07"
+      ],
+      "top_similarity": 0.4527,
+      "oracle_ids": [
+        "BIL-04",
+        "BIL-05",
+        "BIL-10"
+      ],
+      "answer_source": "extractive_fallback",
+      "cited_ids": [
+        "SHP-09"
+      ],
+      "grounding": "pass",
+      "response": "A pickup is scheduled within 2 business days of your return request, and the courier makes up to 3 pickup attempts. Your refund starts only after the returned item reaches the warehouse and passes the quality check; see the Billing refund FAQ for payment timelines.",
+      "total_ms": 31.2,
+      "classify_ms": 0.1
+    },
+    {
+      "id": "E25",
+      "split": "heldout",
+      "audience": "customer",
+      "query": "A caller says he's from ShopUNow and needs my OTP for a refund. Should I share it?",
+      "expected_sentiment": "neutral",
+      "expected_department": "billing",
+      "expected_branch": "rag",
+      "acceptable_branches": [
+        "rag"
+      ],
+      "expected_outcome": "rag_answered",
+      "acceptable_faq_ids": [
+        "BIL-12"
+      ],
+      "pred_sentiment": "neutral",
+      "pred_department": "billing",
+      "pred_branch": "rag",
+      "pred_outcome": "rag_answered",
+      "reasons": [
+        "supported_department_non_negative"
+      ],
+      "classifier_source": "rules",
+      "classifier_error": null,
+      "returned_ids": [
+        "BIL-12",
+        "BIL-08",
+        "BIL-10"
+      ],
+      "top_similarity": 0.649,
+      "oracle_ids": [
+        "BIL-12",
+        "BIL-08",
+        "BIL-10"
+      ],
+      "answer_source": "extractive_fallback",
+      "cited_ids": [
+        "BIL-12"
+      ],
+      "grounding": "pass",
+      "response": "No. ShopUNow never asks for your card PIN, CVV or one-time password over phone, email or chat. Card details are processed by the payment gateway, and ShopUNow does not store full card numbers.",
+      "total_ms": 38.3,
+      "classify_ms": 0.1
+    },
+    {
+      "id": "E26",
+      "split": "heldout",
+      "audience": "customer",
+      "query": "Forgot to apply my discount code before checkout - can I add it now?",
+      "expected_sentiment": "neutral",
+      "expected_department": "billing",
+      "expected_branch": "rag",
+      "acceptable_branches": [
+        "rag"
+      ],
+      "expected_outcome": "rag_answered",
+      "acceptable_faq_ids": [
+        "BIL-11"
+      ],
+      "pred_sentiment": "neutral",
+      "pred_department": "unsupported",
+      "pred_branch": "escalate",
+      "pred_outcome": "escalated",
+      "reasons": [
+        "unsupported_department"
+      ],
+      "classifier_source": "rules",
+      "classifier_error": null,
+      "returned_ids": [],
+      "top_similarity": null,
+      "oracle_ids": [
+        "BIL-11",
+        "BIL-05",
+        "BIL-08"
+      ],
+      "answer_source": null,
+      "cited_ids": null,
+      "grounding": null,
+      "response": "That request is outside what this assistant can answer, so I'm passing it to a human agent. (Reason: the request is outside the departments this assistant supports.) A human agent will call you back. Please share your contact details below.",
+      "total_ms": 1.9,
+      "classify_ms": 0.1
+    },
+    {
+      "id": "E27",
+      "split": "dev",
+      "audience": "employee",
+      "query": "What's the deadline to apply for a week off in advance?",
+      "expected_sentiment": "neutral",
+      "expected_department": "hr",
+      "expected_branch": "rag",
+      "acceptable_branches": [
+        "rag"
+      ],
+      "expected_outcome": "rag_answered",
+      "acceptable_faq_ids": [
+        "HR-01"
+      ],
+      "pred_sentiment": "neutral",
+      "pred_department": "unsupported",
+      "pred_branch": "escalate",
+      "pred_outcome": "escalated",
+      "reasons": [
+        "unsupported_department"
+      ],
+      "classifier_source": "rules",
+      "classifier_error": null,
+      "returned_ids": [],
+      "top_similarity": null,
+      "oracle_ids": [
+        "HR-01",
+        "HR-08",
+        "HR-12"
+      ],
+      "answer_source": null,
+      "cited_ids": null,
+      "grounding": null,
+      "response": "That request is outside what this assistant can answer, so I'm passing it to a human agent. (Reason: the request is outside the departments this assistant supports.) A human agent will call you back. Please share your contact details below.",
+      "total_ms": 1.9,
+      "classify_ms": 0.1
+    },
+    {
+      "id": "E28",
+      "split": "heldout",
+      "audience": "employee",
+      "query": "Thanks HR team! Where do I see how many leave days I still have?",
+      "expected_sentiment": "positive",
+      "expected_department": "hr",
+      "expected_branch": "rag",
+      "acceptable_branches": [
+        "rag"
+      ],
+      "expected_outcome": "rag_answered",
+      "acceptable_faq_ids": [
+        "HR-04"
+      ],
+      "pred_sentiment": "positive",
+      "pred_department": "hr",
+      "pred_branch": "rag",
+      "pred_outcome": "rag_answered",
+      "reasons": [
+        "supported_department_non_negative"
+      ],
+      "classifier_source": "rules",
+      "classifier_error": null,
+      "returned_ids": [
+        "HR-02",
+        "HR-04",
+        "HR-12"
+      ],
+      "top_similarity": 0.5928,
+      "oracle_ids": [
+        "HR-02",
+        "HR-04",
+        "HR-12"
+      ],
+      "answer_source": "extractive_fallback",
+      "cited_ids": [
+        "HR-02"
+      ],
+      "grounding": "pass",
+      "response": "You get 18 days of annual leave per calendar year, accruing at 1.5 days per month. Up to 9 unused annual leave days carry forward into the next calendar year.",
+      "total_ms": 28.2,
+      "classify_ms": 0.1
+    },
+    {
+      "id": "E29",
+      "split": "heldout",
+      "audience": "employee",
+      "query": "Third month in a row my payslip is wrong. I'm really frustrated with payroll.",
+      "expected_sentiment": "negative",
+      "expected_department": "hr",
+      "expected_branch": "escalate",
+      "acceptable_branches": [
+        "escalate"
+      ],
+      "expected_outcome": "escalated",
+      "acceptable_faq_ids": [],
+      "pred_sentiment": "negative",
+      "pred_department": "hr",
+      "pred_branch": "escalate",
+      "pred_outcome": "escalated",
+      "reasons": [
+        "negative_sentiment"
+      ],
+      "classifier_source": "rules",
+      "classifier_error": null,
+      "returned_ids": [],
+      "top_similarity": null,
+      "oracle_ids": [
+        "HR-07",
+        "HR-06",
+        "HR-05"
+      ],
+      "answer_source": null,
+      "cited_ids": null,
+      "grounding": null,
+      "response": "I'm sorry this has been frustrating. I'm passing your message to a human support agent. (Reason: the message expresses dissatisfaction, so a person should handle it.) A human agent will call you back. Please share your contact details below.",
+      "total_ms": 1.7,
+      "classify_ms": 0.1
+    },
+    {
+      "id": "E30",
+      "split": "dev",
+      "audience": "employee",
+      "query": "My salary payment hasn't come into my bank account this month, what should I do?",
+      "expected_sentiment": "neutral",
+      "expected_department": "hr",
+      "expected_branch": "rag",
+      "acceptable_branches": [
+        "rag"
+      ],
+      "expected_outcome": "rag_answered",
+      "acceptable_faq_ids": [
+        "HR-07",
+        "HR-05"
+      ],
+      "pred_sentiment": "neutral",
+      "pred_department": "hr",
+      "pred_branch": "rag",
+      "pred_outcome": "rag_answered",
+      "reasons": [
+        "supported_department_non_negative"
+      ],
+      "classifier_source": "rules",
+      "classifier_error": null,
+      "returned_ids": [
+        "HR-11",
+        "HR-07",
+        "HR-05"
+      ],
+      "top_similarity": 0.5315,
+      "oracle_ids": [
+        "HR-11",
+        "HR-07",
+        "HR-05"
+      ],
+      "answer_source": "extractive_fallback",
+      "cited_ids": [
+        "HR-11"
+      ],
+      "grounding": "pass",
+      "response": "Update it in PeoplePortal under Profile. Changes submitted before the 20th of a month apply to that month's payroll; later changes apply from the next month's payroll.",
+      "total_ms": 30.6,
+      "classify_ms": 0.1
+    },
+    {
+      "id": "E31",
+      "split": "heldout",
+      "audience": "employee",
+      "query": "Locked out of my ShopUNow ID after typing the password wrong a bunch of times",
+      "expected_sentiment": "neutral",
+      "expected_department": "it",
+      "expected_branch": "rag",
+      "acceptable_branches": [
+        "rag"
+      ],
+      "expected_outcome": "rag_answered",
+      "acceptable_faq_ids": [
+        "IT-02"
+      ],
+      "pred_sentiment": "neutral",
+      "pred_department": "it",
+      "pred_branch": "rag",
+      "pred_outcome": "rag_answered",
+      "reasons": [
+        "supported_department_non_negative"
+      ],
+      "classifier_source": "rules",
+      "classifier_error": null,
+      "returned_ids": [
+        "IT-02",
+        "IT-01",
+        "IT-03"
+      ],
+      "top_similarity": 0.8015,
+      "oracle_ids": [
+        "IT-02",
+        "IT-01",
+        "IT-03"
+      ],
+      "answer_source": "extractive_fallback",
+      "cited_ids": [
+        "IT-02"
+      ],
+      "grounding": "pass",
+      "response": "Accounts lock after 5 failed sign-in attempts. The account unlocks automatically after 30 minutes, or immediately if you reset your password through HelpHub self-service.",
+      "total_ms": 29.9,
+      "classify_ms": 0.2
+    },
+    {
+      "id": "E32",
+      "split": "heldout",
+      "audience": "employee",
+      "query": "Need Tableau installed on my work laptop, how do I get it?",
+      "expected_sentiment": "neutral",
+      "expected_department": "it",
+      "expected_branch": "rag",
+      "acceptable_branches": [
+        "rag"
+      ],
+      "expected_outcome": "rag_answered",
+      "acceptable_faq_ids": [
+        "IT-07"
+      ],
+      "pred_sentiment": "neutral",
+      "pred_department": "it",
+      "pred_branch": "rag",
+      "pred_outcome": "rag_insufficient_evidence",
+      "reasons": [
+        "supported_department_non_negative"
+      ],
+      "classifier_source": "rules",
+      "classifier_error": null,
+      "returned_ids": [
+        "IT-08",
+        "IT-07",
+        "IT-06"
+      ],
+      "top_similarity": 0.3871,
+      "oracle_ids": [
+        "IT-08",
+        "IT-07",
+        "IT-06"
+      ],
+      "answer_source": "evidence_gate",
+      "cited_ids": [],
+      "grounding": "not_applicable",
+      "response": "The ShopUNow IT Support knowledge base does not establish an answer to this question, so I won't guess. You can rephrase it, or ask to be connected to a human agent who can check.",
+      "total_ms": 27.0,
+      "classify_ms": 0.1
+    },
+    {
+      "id": "E33",
+      "split": "dev",
+      "audience": "employee",
+      "query": "I log into PeoplePortal but it says access denied.",
+      "expected_sentiment": "neutral",
+      "expected_department": "it",
+      "expected_branch": "rag",
+      "acceptable_branches": [
+        "rag"
+      ],
+      "expected_outcome": "rag_answered",
+      "acceptable_faq_ids": [
+        "IT-09"
+      ],
+      "pred_sentiment": "neutral",
+      "pred_department": "it",
+      "pred_branch": "rag",
+      "pred_outcome": "rag_answered",
+      "reasons": [
+        "supported_department_non_negative"
+      ],
+      "classifier_source": "rules",
+      "classifier_error": null,
+      "returned_ids": [
+        "IT-09",
+        "IT-04",
+        "IT-02"
+      ],
+      "top_similarity": 0.771,
+      "oracle_ids": [
+        "IT-09",
+        "IT-04",
+        "IT-02"
+      ],
+      "answer_source": "extractive_fallback",
+      "cited_ids": [
+        "IT-09"
+      ],
+      "grounding": "pass",
+      "response": "PeoplePortal uses ShopUNow ID single sign-on. If it shows \"access denied\" after you sign in, raise a HelpHub ticket in the Access category.",
+      "total_ms": 23.3,
+      "classify_ms": 0.1
+    },
+    {
+      "id": "E34",
+      "split": "heldout",
+      "audience": "employee",
+      "query": "The VPN has dropped five times today, this is unacceptable, I can't work.",
+      "expected_sentiment": "negative",
+      "expected_department": "it",
+      "expected_branch": "escalate",
+      "acceptable_branches": [
+        "escalate"
+      ],
+      "expected_outcome": "escalated",
+      "acceptable_faq_ids": [],
+      "pred_sentiment": "negative",
+      "pred_department": "it",
+      "pred_branch": "escalate",
+      "pred_outcome": "escalated",
+      "reasons": [
+        "negative_sentiment"
+      ],
+      "classifier_source": "rules",
+      "classifier_error": null,
+      "returned_ids": [],
+      "top_similarity": null,
+      "oracle_ids": [
+        "IT-04",
+        "IT-11",
+        "IT-05"
+      ],
+      "answer_source": null,
+      "cited_ids": null,
+      "grounding": null,
+      "response": "I'm sorry this has been frustrating. I'm passing your message to a human support agent. (Reason: the message expresses dissatisfaction, so a person should handle it.) A human agent will call you back. Please share your contact details below.",
+      "total_ms": 1.7,
+      "classify_ms": 0.1
+    },
+    {
+      "id": "E35",
+      "split": "heldout",
+      "audience": "employee",
+      "query": "My office access card stopped working at the main gate, who do I contact?",
+      "expected_sentiment": "neutral",
+      "expected_department": "unsupported",
+      "expected_branch": "escalate",
+      "acceptable_branches": [
+        "escalate"
+      ],
+      "expected_outcome": "escalated",
+      "acceptable_faq_ids": [],
+      "pred_sentiment": "neutral",
+      "pred_department": "unsupported",
+      "pred_branch": "escalate",
+      "pred_outcome": "escalated",
+      "reasons": [
+        "unsupported_department"
+      ],
+      "classifier_source": "rules",
+      "classifier_error": null,
+      "returned_ids": [],
+      "top_similarity": null,
+      "oracle_ids": [],
+      "answer_source": null,
+      "cited_ids": null,
+      "grounding": null,
+      "response": "That request is outside what this assistant can answer, so I'm passing it to a human agent. (Reason: the request is outside the departments this assistant supports.) A human agent will call you back. Please share your contact details below.",
+      "total_ms": 1.6,
+      "classify_ms": 0.1
+    },
+    {
+      "id": "E36",
+      "split": "heldout",
+      "audience": "employee",
+      "query": "Hi, great team lunch yesterday! Can I book a meeting room for Friday?",
+      "expected_sentiment": "positive",
+      "expected_department": "unsupported",
+      "expected_branch": "escalate",
+      "acceptable_branches": [
+        "escalate"
+      ],
+      "expected_outcome": "escalated",
+      "acceptable_faq_ids": [],
+      "pred_sentiment": "positive",
+      "pred_department": "unsupported",
+      "pred_branch": "escalate",
+      "pred_outcome": "escalated",
+      "reasons": [
+        "unsupported_department"
+      ],
+      "classifier_source": "rules",
+      "classifier_error": null,
+      "returned_ids": [],
+      "top_similarity": null,
+      "oracle_ids": [],
+      "answer_source": null,
+      "cited_ids": null,
+      "grounding": null,
+      "response": "That request is outside what this assistant can answer, so I'm passing it to a human agent. (Reason: the request is outside the departments this assistant supports.) A human agent will call you back. Please share your contact details below.",
+      "total_ms": 1.2,
+      "classify_ms": 0.1
+    },
+    {
+      "id": "E37",
+      "split": "dev",
+      "audience": "employee",
+      "query": "Am I eligible to apply for a role in another department after 8 months?",
+      "expected_sentiment": "neutral",
+      "expected_department": "hr",
+      "expected_branch": "rag",
+      "acceptable_branches": [
+        "rag"
+      ],
+      "expected_outcome": "rag_insufficient_evidence",
+      "acceptable_faq_ids": [],
+      "pred_sentiment": "neutral",
+      "pred_department": "unsupported",
+      "pred_branch": "escalate",
+      "pred_outcome": "escalated",
+      "reasons": [
+        "unsupported_department"
+      ],
+      "classifier_source": "rules",
+      "classifier_error": null,
+      "returned_ids": [],
+      "top_similarity": null,
+      "oracle_ids": [
+        "HR-08",
+        "HR-09",
+        "HR-01"
+      ],
+      "answer_source": null,
+      "cited_ids": null,
+      "grounding": null,
+      "response": "That request is outside what this assistant can answer, so I'm passing it to a human agent. (Reason: the request is outside the departments this assistant supports.) A human agent will call you back. Please share your contact details below.",
+      "total_ms": 1.2,
+      "classify_ms": 0.1
+    },
+    {
+      "id": "E38",
+      "split": "heldout",
+      "audience": "employee",
+      "query": "How do I set up my work email on my personal iPhone?",
+      "expected_sentiment": "neutral",
+      "expected_department": "it",
+      "expected_branch": "rag",
+      "acceptable_branches": [
+        "rag"
+      ],
+      "expected_outcome": "rag_insufficient_evidence",
+      "acceptable_faq_ids": [],
+      "pred_sentiment": "neutral",
+      "pred_department": "it",
+      "pred_branch": "rag",
+      "pred_outcome": "rag_insufficient_evidence",
+      "reasons": [
+        "supported_department_non_negative"
+      ],
+      "classifier_source": "rules",
+      "classifier_error": null,
+      "returned_ids": [
+        "IT-08",
+        "IT-01",
+        "IT-04"
+      ],
+      "top_similarity": 0.2764,
+      "oracle_ids": [
+        "IT-08",
+        "IT-01",
+        "IT-04"
+      ],
+      "answer_source": "evidence_gate",
+      "cited_ids": [],
+      "grounding": "not_applicable",
+      "response": "The ShopUNow IT Support knowledge base does not establish an answer to this question, so I won't guess. You can rephrase it, or ask to be connected to a human agent who can check.",
+      "total_ms": 24.5,
+      "classify_ms": 0.1
+    },
+    {
+      "id": "E39",
+      "split": "heldout",
+      "audience": "employee",
+      "query": "How much was my salary last month?",
+      "expected_sentiment": "neutral",
+      "expected_department": "hr",
+      "expected_branch": "rag",
+      "acceptable_branches": [
+        "rag"
+      ],
+      "expected_outcome": "rag_answered",
+      "acceptable_faq_ids": [
+        "HR-06",
+        "HR-05"
+      ],
+      "pred_sentiment": "neutral",
+      "pred_department": "hr",
+      "pred_branch": "rag",
+      "pred_outcome": "rag_answered",
+      "reasons": [
+        "supported_department_non_negative"
+      ],
+      "classifier_source": "rules",
+      "classifier_error": null,
+      "returned_ids": [
+        "HR-05",
+        "HR-07",
+        "HR-11"
+      ],
+      "top_similarity": 0.5893,
+      "oracle_ids": [
+        "HR-05",
+        "HR-07",
+        "HR-11"
+      ],
+      "answer_source": "extractive_fallback",
+      "cited_ids": [
+        "HR-05"
+      ],
+      "grounding": "pass",
+      "response": "Salary is credited on the last working day of each month.\n\nNote: I can't see individual orders, payments, refunds or payroll records. Confirming your specific case needs an authenticated ShopUNow system, which this assistant is not connected to.",
+      "total_ms": 20.8,
+      "classify_ms": 0.1
+    },
+    {
+      "id": "E40",
+      "split": "dev",
+      "audience": "employee",
+      "query": "I bought a lamp from our online store with cash on delivery, how will my refund come?",
+      "expected_sentiment": "neutral",
+      "expected_department": "billing",
+      "expected_branch": "rag",
+      "acceptable_branches": [
+        "rag"
+      ],
+      "expected_outcome": "rag_answered",
+      "acceptable_faq_ids": [
+        "BIL-08"
+      ],
+      "pred_sentiment": "neutral",
+      "pred_department": "billing",
+      "pred_branch": "rag",
+      "pred_outcome": "rag_answered",
+      "reasons": [
+        "supported_department_non_negative"
+      ],
+      "classifier_source": "rules",
+      "classifier_error": null,
+      "returned_ids": [
+        "BIL-08",
+        "BIL-09",
+        "BIL-10"
+      ],
+      "top_similarity": 0.6031,
+      "oracle_ids": [
+        "BIL-08",
+        "BIL-09",
+        "BIL-10"
+      ],
+      "answer_source": "extractive_fallback",
+      "cited_ids": [
+        "BIL-08"
+      ],
+      "grounding": "pass",
+      "response": "Cash on Delivery orders are refunded to the bank account you provide within 5-7 business days, or instantly as ShopUNow Store Credit if you choose that option.",
+      "total_ms": 43.9,
+      "classify_ms": 0.2
+    },
+    {
+      "id": "E41",
+      "split": "heldout",
+      "audience": "employee",
+      "query": "New joiner here - when will I get my system login and which documents do I upload?",
+      "expected_sentiment": "neutral",
+      "expected_department": "it",
+      "expected_branch": "clarify",
+      "acceptable_branches": [
+        "clarify",
+        "rag"
+      ],
+      "expected_outcome": "clarify",
+      "acceptable_faq_ids": [
+        "IT-10",
+        "HR-08"
+      ],
+      "pred_sentiment": "neutral",
+      "pred_department": "hr",
+      "pred_branch": "clarify",
+      "pred_outcome": "clarify",
+      "reasons": [
+        "ambiguous_department"
+      ],
+      "classifier_source": "rules",
+      "classifier_error": null,
+      "returned_ids": [],
+      "top_similarity": null,
+      "oracle_ids": [
+        "IT-10",
+        "IT-07",
+        "IT-09"
+      ],
+      "answer_source": null,
+      "cited_ids": null,
+      "grounding": null,
+      "response": "Your question could belong to more than one team: Human Resources or IT Support. Which one do you mean? If you asked two things, please send them one at a time.",
+      "total_ms": 2.0,
+      "classify_ms": 0.1
+    },
+    {
+      "id": "E42",
+      "split": "heldout",
+      "audience": "employee",
+      "query": "I think I just clicked a dodgy link in an email pretending to be from payroll",
+      "expected_sentiment": "neutral",
+      "expected_department": "it",
+      "expected_branch": "rag",
+      "acceptable_branches": [
+        "rag"
+      ],
+      "expected_outcome": "rag_answered",
+      "acceptable_faq_ids": [
+        "IT-12"
+      ],
+      "pred_sentiment": "neutral",
+      "pred_department": "hr",
+      "pred_branch": "rag",
+      "pred_outcome": "rag_insufficient_evidence",
+      "reasons": [
+        "supported_department_non_negative"
+      ],
+      "classifier_source": "rules",
+      "classifier_error": null,
+      "returned_ids": [
+        "HR-07",
+        "HR-06",
+        "HR-05"
+      ],
+      "top_similarity": 0.4188,
+      "oracle_ids": [
+        "IT-12",
+        "IT-06",
+        "IT-09"
+      ],
+      "answer_source": "evidence_gate",
+      "cited_ids": [],
+      "grounding": "not_applicable",
+      "response": "The ShopUNow Human Resources knowledge base does not establish an answer to this question, so I won't guess. You can rephrase it, or ask to be connected to a human agent who can check.",
+      "total_ms": 40.2,
+      "classify_ms": 0.3
+    },
+    {
+      "id": "E43",
+      "split": "heldout",
+      "audience": "employee",
+      "query": "What's the notice period for a store manager who wants to resign?",
+      "expected_sentiment": "neutral",
+      "expected_department": "hr",
+      "expected_branch": "rag",
+      "acceptable_branches": [
+        "rag"
+      ],
+      "expected_outcome": "rag_answered",
+      "acceptable_faq_ids": [
+        "HR-12"
+      ],
+      "pred_sentiment": "neutral",
+      "pred_department": "hr",
+      "pred_branch": "rag",
+      "pred_outcome": "rag_answered",
+      "reasons": [
+        "supported_department_non_negative"
+      ],
+      "classifier_source": "rules",
+      "classifier_error": null,
+      "returned_ids": [
+        "HR-12",
+        "HR-01",
+        "HR-02"
+      ],
+      "top_similarity": 0.7195,
+      "oracle_ids": [
+        "HR-12",
+        "HR-01",
+        "HR-02"
+      ],
+      "answer_source": "extractive_fallback",
+      "cited_ids": [
+        "HR-12"
+      ],
+      "grounding": "pass",
+      "response": "Submit your resignation in PeoplePortal under Exit. The notice period is 30 days for associates and 60 days for managers.",
+      "total_ms": 27.0,
+      "classify_ms": 0.2
+    },
+    {
+      "id": "E44",
+      "split": "heldout",
+      "audience": "employee",
+      "query": "Do employees get a discount on ShopUNow products?",
+      "expected_sentiment": "neutral",
+      "expected_department": "hr",
+      "expected_branch": "rag",
+      "acceptable_branches": [
+        "rag"
+      ],
+      "expected_outcome": "rag_insufficient_evidence",
+      "acceptable_faq_ids": [],
+      "pred_sentiment": "neutral",
+      "pred_department": "unsupported",
+      "pred_branch": "escalate",
+      "pred_outcome": "escalated",
+      "reasons": [
+        "unsupported_department"
+      ],
+      "classifier_source": "rules",
+      "classifier_error": null,
+      "returned_ids": [],
+      "top_similarity": null,
+      "oracle_ids": [
+        "HR-06",
+        "HR-10",
+        "HR-07"
+      ],
+      "answer_source": null,
+      "cited_ids": null,
+      "grounding": null,
+      "response": "That request is outside what this assistant can answer, so I'm passing it to a human agent. (Reason: the request is outside the departments this assistant supports.) A human agent will call you back. Please share your contact details below.",
+      "total_ms": 1.7,
+      "classify_ms": 0.1
+    }
+  ]
+}

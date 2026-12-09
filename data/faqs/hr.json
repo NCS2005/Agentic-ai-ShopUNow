@@ -1,0 +1,146 @@
+[
+  {
+    "id": "HR-01",
+    "department": "hr",
+    "department_name": "Human Resources",
+    "audience": "employee",
+    "question": "How do I apply for annual leave?",
+    "answer": "Apply in PeoplePortal under Leave > Apply. Planned leave of 3 or more days must be applied for at least 5 working days in advance, and your reporting manager approves or rejects the request within 2 working days.",
+    "policy_ref": [
+      "HR-P1"
+    ],
+    "dataset_version": "2026.1"
+  },
+  {
+    "id": "HR-02",
+    "department": "hr",
+    "department_name": "Human Resources",
+    "audience": "employee",
+    "question": "How many annual leave days do I get, and can I carry unused days into next year?",
+    "answer": "You get 18 days of annual leave per calendar year, accruing at 1.5 days per month. Up to 9 unused annual leave days carry forward into the next calendar year.",
+    "policy_ref": [
+      "HR-P1"
+    ],
+    "dataset_version": "2026.1"
+  },
+  {
+    "id": "HR-03",
+    "department": "hr",
+    "department_name": "Human Resources",
+    "audience": "employee",
+    "question": "Do I need a medical certificate when I take sick leave?",
+    "answer": "You receive 10 days of sick leave per year. If your sick leave is more than 2 consecutive days, you must upload a medical certificate in PeoplePortal.",
+    "policy_ref": [
+      "HR-P1"
+    ],
+    "dataset_version": "2026.1"
+  },
+  {
+    "id": "HR-04",
+    "department": "hr",
+    "department_name": "Human Resources",
+    "audience": "employee",
+    "question": "Where can I check how much leave I have left?",
+    "answer": "Your leave balance is in PeoplePortal under Leave > My Balance. It is updated every night, and approved leave is deducted after your manager approves it.",
+    "policy_ref": [
+      "HR-P3"
+    ],
+    "dataset_version": "2026.1"
+  },
+  {
+    "id": "HR-05",
+    "department": "hr",
+    "department_name": "Human Resources",
+    "audience": "employee",
+    "question": "On which date is my monthly salary credited?",
+    "answer": "Salary is credited on the last working day of each month.",
+    "policy_ref": [
+      "HR-P2"
+    ],
+    "dataset_version": "2026.1"
+  },
+  {
+    "id": "HR-06",
+    "department": "hr",
+    "department_name": "Human Resources",
+    "audience": "employee",
+    "question": "Where can I download my payslip?",
+    "answer": "Payslips are published in PeoplePortal under Pay > Payslips on the same day the salary is credited, which is the last working day of the month.",
+    "policy_ref": [
+      "HR-P2"
+    ],
+    "dataset_version": "2026.1"
+  },
+  {
+    "id": "HR-07",
+    "department": "hr",
+    "department_name": "Human Resources",
+    "audience": "employee",
+    "question": "My salary has a wrong deduction or is missing an allowance. What should I do?",
+    "answer": "Raise a Payroll Query in PeoplePortal by the 5th of the following month. HR Payroll resolves it within 7 working days, and any correction is paid in the next payroll cycle.",
+    "policy_ref": [
+      "HR-P2"
+    ],
+    "dataset_version": "2026.1"
+  },
+  {
+    "id": "HR-08",
+    "department": "hr",
+    "department_name": "Human Resources",
+    "audience": "employee",
+    "question": "Which documents must I submit after joining, and by when?",
+    "answer": "Upload your identity proof, address proof, education certificates and the bank details form in PeoplePortal within 7 days of joining.",
+    "policy_ref": [
+      "HR-P4"
+    ],
+    "dataset_version": "2026.1"
+  },
+  {
+    "id": "HR-09",
+    "department": "hr",
+    "department_name": "Human Resources",
+    "audience": "employee",
+    "question": "What should I expect in my first month as a new joiner?",
+    "answer": "You attend orientation on day 1 at 9:30 AM and are assigned an onboarding buddy. You must complete the Code of Conduct, Prevention of Sexual Harassment and Data Privacy trainings within 30 days of joining.",
+    "policy_ref": [
+      "HR-P4"
+    ],
+    "dataset_version": "2026.1"
+  },
+  {
+    "id": "HR-10",
+    "department": "hr",
+    "department_name": "Human Resources",
+    "audience": "employee",
+    "question": "How does the annual performance review work?",
+    "answer": "The annual review runs in April and May, with a mid-year check-in in October. You complete your self-appraisal in PeoplePortal under Performance, your manager rates you on a 5-point scale, and final ratings are shared by 30 June.",
+    "policy_ref": [
+      "HR-P5"
+    ],
+    "dataset_version": "2026.1"
+  },
+  {
+    "id": "HR-11",
+    "department": "hr",
+    "department_name": "Human Resources",
+    "audience": "employee",
+    "question": "How do I change the bank account my salary is paid into?",
+    "answer": "Update it in PeoplePortal under Profile. Changes submitted before the 20th of a month apply to that month's payroll; later changes apply from the next month's payroll.",
+    "policy_ref": [
+      "HR-P6"
+    ],
+    "dataset_version": "2026.1"
+  },
+  {
+    "id": "HR-12",
+    "department": "hr",
+    "department_name": "Human Resources",
+    "audience": "employee",
+    "question": "How do I resign, and what is my notice period?",
+    "answer": "Submit your resignation in PeoplePortal under Exit. The notice period is 30 days for associates and 60 days for managers.",
+    "policy_ref": [
+      "HR-P7"
+    ],
+    "dataset_version": "2026.1"
+  }
+]

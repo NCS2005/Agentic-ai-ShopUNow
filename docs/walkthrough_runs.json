@@ -1,0 +1,651 @@
+{
+  "manifest": {
+    "collection": "shopunow_faqs",
+    "distance": "cosine",
+    "record_count": 48,
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "embedding_backend": "numpy",
+    "embedder_id": "sentence-transformers/all-MiniLM-L6-v2|numpy",
+    "embedding_dim": 384,
+    "embedded_text": "Question: <question>\\nAnswer: <answer>",
+    "metadata_fields": [
+      "faq_id",
+      "department",
+      "department_name",
+      "audience",
+      "question",
+      "answer",
+      "policy_ref",
+      "dataset_version"
+    ],
+    "dataset_sha256": "82aa74e1b5e2dfeab5cb8312f768c8b6fd1ebb9843e49c09f1d2e48942853cf0",
+    "dataset_version": "2026.1",
+    "built_at_utc": "2026-12-07T08:47:16+00:00"
+  },
+  "runs": [
+    {
+      "title": "W1 neutral customer billing question",
+      "audience": "customer",
+      "query": "How long does a refund take to reach my UPI account?",
+      "events": [
+        {
+          "node": "check_input",
+          "result": "ok"
+        },
+        {
+          "node": "classify",
+          "source": "rules",
+          "model": "keyword-rules-v1",
+          "sentiment": "neutral",
+          "department": "billing",
+          "ambiguous": false,
+          "latency_ms": 0.1
+        },
+        {
+          "node": "route",
+          "branch": "rag",
+          "reasons": [
+            "supported_department_non_negative"
+          ]
+        },
+        {
+          "node": "retrieve",
+          "where": {
+            "$and": [
+              {
+                "department": {
+                  "$eq": "billing"
+                }
+              },
+              {
+                "audience": {
+                  "$in": [
+                    "customer"
+                  ]
+                }
+              }
+            ]
+          },
+          "returned": [
+            [
+              "BIL-07",
+              "billing",
+              0.7433
+            ],
+            [
+              "BIL-09",
+              "billing",
+              0.6719
+            ],
+            [
+              "BIL-08",
+              "billing",
+              0.4843
+            ]
+          ],
+          "latency_ms": 25.2
+        },
+        {
+          "node": "generate",
+          "source": "extractive_fallback",
+          "cited_ids": [
+            "BIL-07"
+          ],
+          "grounding": "pass",
+          "latency_ms": 0.1
+        }
+      ],
+      "trace": {
+        "audience": "customer",
+        "classifier_source": "rules",
+        "classifier_model": "keyword-rules-v1",
+        "classifier_error": null,
+        "sentiment": "neutral",
+        "department": "billing",
+        "ambiguous": false,
+        "personal_record_request": false,
+        "sentiment_cues": [],
+        "branch": "rag",
+        "reasons": [
+          "supported_department_non_negative"
+        ],
+        "outcome": "rag_answered",
+        "retrieval_calls": 1,
+        "filter_sent": {
+          "$and": [
+            {
+              "department": {
+                "$eq": "billing"
+              }
+            },
+            {
+              "audience": {
+                "$in": [
+                  "customer"
+                ]
+              }
+            }
+          ]
+        },
+        "returned_faq_ids": [
+          "BIL-07",
+          "BIL-09",
+          "BIL-08"
+        ],
+        "returned_departments": [
+          "billing",
+          "billing",
+          "billing"
+        ],
+        "top_similarity": 0.7433,
+        "answer_source": "extractive_fallback",
+        "cited_ids": [
+          "BIL-07"
+        ],
+        "grounding": "pass",
+        "total_ms": 29.0
+      },
+      "response": "After a refund is initiated it reaches your original payment method in 1-3 business days for UPI, 5-7 business days for cards and net banking, and within 24 hours for gift cards. For a returned item, the refund is initiated within 2 business days after the item reaches the warehouse and passes the quality check."
+    },
+    {
+      "title": "W2 negative rewording of the same question",
+      "audience": "customer",
+      "query": "I'm furious - my refund still hasn't reached my UPI account!",
+      "events": [
+        {
+          "node": "check_input",
+          "result": "ok"
+        },
+        {
+          "node": "classify",
+          "source": "rules",
+          "model": "keyword-rules-v1",
+          "sentiment": "negative",
+          "department": "billing",
+          "ambiguous": false,
+          "latency_ms": 0.1
+        },
+        {
+          "node": "route",
+          "branch": "escalate",
+          "reasons": [
+            "negative_sentiment"
+          ]
+        },
+        {
+          "node": "escalate",
+          "reasons": [
+            "negative_sentiment"
+          ],
+          "retrieval_calls": 0
+        }
+      ],
+      "trace": {
+        "audience": "customer",
+        "classifier_source": "rules",
+        "classifier_model": "keyword-rules-v1",
+        "classifier_error": null,
+        "sentiment": "negative",
+        "department": "billing",
+        "ambiguous": false,
+        "personal_record_request": false,
+        "sentiment_cues": [
+          "furious"
+        ],
+        "branch": "escalate",
+        "reasons": [
+          "negative_sentiment"
+        ],
+        "outcome": "escalated",
+        "retrieval_calls": 0,
+        "filter_sent": null,
+        "returned_faq_ids": [],
+        "returned_departments": [],
+        "top_similarity": null,
+        "answer_source": null,
+        "cited_ids": null,
+        "grounding": null,
+        "total_ms": 1.5
+      },
+      "response": "I'm sorry this has been frustrating. I'm passing your message to a human support agent. (Reason: the message expresses dissatisfaction, so a person should handle it.) A human agent will call you back. Please share your contact details below."
+    },
+    {
+      "title": "W3 polite request outside supported departments",
+      "audience": "customer",
+      "query": "Hi! Could you tell me what time your Banjara Hills store opens on Sunday? Thanks!",
+      "events": [
+        {
+          "node": "check_input",
+          "result": "ok"
+        },
+        {
+          "node": "classify",
+          "source": "rules",
+          "model": "keyword-rules-v1",
+          "sentiment": "positive",
+          "department": "unsupported",
+          "ambiguous": false,
+          "latency_ms": 0.1
+        },
+        {
+          "node": "route",
+          "branch": "escalate",
+          "reasons": [
+            "unsupported_department"
+          ]
+        },
+        {
+          "node": "escalate",
+          "reasons": [
+            "unsupported_department"
+          ],
+          "retrieval_calls": 0
+        }
+      ],
+      "trace": {
+        "audience": "customer",
+        "classifier_source": "rules",
+        "classifier_model": "keyword-rules-v1",
+        "classifier_error": null,
+        "sentiment": "positive",
+        "department": "unsupported",
+        "ambiguous": false,
+        "personal_record_request": false,
+        "sentiment_cues": [
+          "thanks"
+        ],
+        "branch": "escalate",
+        "reasons": [
+          "unsupported_department"
+        ],
+        "outcome": "escalated",
+        "retrieval_calls": 0,
+        "filter_sent": null,
+        "returned_faq_ids": [],
+        "returned_departments": [],
+        "top_similarity": null,
+        "answer_source": null,
+        "cited_ids": null,
+        "grounding": null,
+        "total_ms": 1.3
+      },
+      "response": "That request is outside what this assistant can answer, so I'm passing it to a human agent. (Reason: the request is outside the departments this assistant supports.) A human agent will call you back. Please share your contact details below."
+    },
+    {
+      "title": "W4 internal employee question",
+      "audience": "employee",
+      "query": "Where can I download my payslip?",
+      "events": [
+        {
+          "node": "check_input",
+          "result": "ok"
+        },
+        {
+          "node": "classify",
+          "source": "rules",
+          "model": "keyword-rules-v1",
+          "sentiment": "neutral",
+          "department": "hr",
+          "ambiguous": false,
+          "latency_ms": 0.1
+        },
+        {
+          "node": "route",
+          "branch": "rag",
+          "reasons": [
+            "supported_department_non_negative"
+          ]
+        },
+        {
+          "node": "retrieve",
+          "where": {
+            "$and": [
+              {
+                "department": {
+                  "$eq": "hr"
+                }
+              },
+              {
+                "audience": {
+                  "$in": [
+                    "customer",
+                    "employee"
+                  ]
+                }
+              }
+            ]
+          },
+          "returned": [
+            [
+              "HR-06",
+              "hr",
+              0.8238
+            ],
+            [
+              "HR-07",
+              "hr",
+              0.2667
+            ],
+            [
+              "HR-05",
+              "hr",
+              0.2311
+            ]
+          ],
+          "latency_ms": 24.7
+        },
+        {
+          "node": "generate",
+          "source": "extractive_fallback",
+          "cited_ids": [
+            "HR-06"
+          ],
+          "grounding": "pass",
+          "latency_ms": 0.1
+        }
+      ],
+      "trace": {
+        "audience": "employee",
+        "classifier_source": "rules",
+        "classifier_model": "keyword-rules-v1",
+        "classifier_error": null,
+        "sentiment": "neutral",
+        "department": "hr",
+        "ambiguous": false,
+        "personal_record_request": false,
+        "sentiment_cues": [],
+        "branch": "rag",
+        "reasons": [
+          "supported_department_non_negative"
+        ],
+        "outcome": "rag_answered",
+        "retrieval_calls": 1,
+        "filter_sent": {
+          "$and": [
+            {
+              "department": {
+                "$eq": "hr"
+              }
+            },
+            {
+              "audience": {
+                "$in": [
+                  "customer",
+                  "employee"
+                ]
+              }
+            }
+          ]
+        },
+        "returned_faq_ids": [
+          "HR-06",
+          "HR-07",
+          "HR-05"
+        ],
+        "returned_departments": [
+          "hr",
+          "hr",
+          "hr"
+        ],
+        "top_similarity": 0.8238,
+        "answer_source": "extractive_fallback",
+        "cited_ids": [
+          "HR-06"
+        ],
+        "grounding": "pass",
+        "total_ms": 26.7
+      },
+      "response": "Payslips are published in PeoplePortal under Pay > Payslips on the same day the salary is credited, which is the last working day of the month."
+    },
+    {
+      "title": "W5 vocabulary collision: employee payroll vs customer billing",
+      "audience": "employee",
+      "query": "My salary payment hasn't come into my bank account this month, what should I do?",
+      "events": [
+        {
+          "node": "check_input",
+          "result": "ok"
+        },
+        {
+          "node": "classify",
+          "source": "rules",
+          "model": "keyword-rules-v1",
+          "sentiment": "neutral",
+          "department": "hr",
+          "ambiguous": false,
+          "latency_ms": 0.2
+        },
+        {
+          "node": "route",
+          "branch": "rag",
+          "reasons": [
+            "supported_department_non_negative"
+          ]
+        },
+        {
+          "node": "retrieve",
+          "where": {
+            "$and": [
+              {
+                "department": {
+                  "$eq": "hr"
+                }
+              },
+              {
+                "audience": {
+                  "$in": [
+                    "customer",
+                    "employee"
+                  ]
+                }
+              }
+            ]
+          },
+          "returned": [
+            [
+              "HR-11",
+              "hr",
+              0.5315
+            ],
+            [
+              "HR-07",
+              "hr",
+              0.5223
+            ],
+            [
+              "HR-05",
+              "hr",
+              0.4489
+            ]
+          ],
+          "latency_ms": 39.8
+        },
+        {
+          "node": "generate",
+          "source": "extractive_fallback",
+          "cited_ids": [
+            "HR-11"
+          ],
+          "grounding": "pass",
+          "latency_ms": 0.1
+        }
+      ],
+      "trace": {
+        "audience": "employee",
+        "classifier_source": "rules",
+        "classifier_model": "keyword-rules-v1",
+        "classifier_error": null,
+        "sentiment": "neutral",
+        "department": "hr",
+        "ambiguous": false,
+        "personal_record_request": false,
+        "sentiment_cues": [],
+        "branch": "rag",
+        "reasons": [
+          "supported_department_non_negative"
+        ],
+        "outcome": "rag_answered",
+        "retrieval_calls": 1,
+        "filter_sent": {
+          "$and": [
+            {
+              "department": {
+                "$eq": "hr"
+              }
+            },
+            {
+              "audience": {
+                "$in": [
+                  "customer",
+                  "employee"
+                ]
+              }
+            }
+          ]
+        },
+        "returned_faq_ids": [
+          "HR-11",
+          "HR-07",
+          "HR-05"
+        ],
+        "returned_departments": [
+          "hr",
+          "hr",
+          "hr"
+        ],
+        "top_similarity": 0.5315,
+        "answer_source": "extractive_fallback",
+        "cited_ids": [
+          "HR-11"
+        ],
+        "grounding": "pass",
+        "total_ms": 43.1
+      },
+      "response": "Update it in PeoplePortal under Profile. Changes submitted before the 20th of a month apply to that month's payroll; later changes apply from the next month's payroll."
+    },
+    {
+      "title": "W6 vocabulary collision: same words from a customer",
+      "audience": "customer",
+      "query": "My payment hasn't come through for my order this month, what should I do?",
+      "events": [
+        {
+          "node": "check_input",
+          "result": "ok"
+        },
+        {
+          "node": "classify",
+          "source": "rules",
+          "model": "keyword-rules-v1",
+          "sentiment": "neutral",
+          "department": "billing",
+          "ambiguous": false,
+          "latency_ms": 0.2
+        },
+        {
+          "node": "route",
+          "branch": "rag",
+          "reasons": [
+            "supported_department_non_negative"
+          ]
+        },
+        {
+          "node": "retrieve",
+          "where": {
+            "$and": [
+              {
+                "department": {
+                  "$eq": "billing"
+                }
+              },
+              {
+                "audience": {
+                  "$in": [
+                    "customer"
+                  ]
+                }
+              }
+            ]
+          },
+          "returned": [
+            [
+              "BIL-10",
+              "billing",
+              0.535
+            ],
+            [
+              "BIL-06",
+              "billing",
+              0.3973
+            ],
+            [
+              "BIL-09",
+              "billing",
+              0.3755
+            ]
+          ],
+          "latency_ms": 35.0
+        },
+        {
+          "node": "generate",
+          "source": "extractive_fallback",
+          "cited_ids": [
+            "BIL-10"
+          ],
+          "grounding": "pass",
+          "latency_ms": 0.1
+        }
+      ],
+      "trace": {
+        "audience": "customer",
+        "classifier_source": "rules",
+        "classifier_model": "keyword-rules-v1",
+        "classifier_error": null,
+        "sentiment": "neutral",
+        "department": "billing",
+        "ambiguous": false,
+        "personal_record_request": false,
+        "sentiment_cues": [],
+        "branch": "rag",
+        "reasons": [
+          "supported_department_non_negative"
+        ],
+        "outcome": "rag_answered",
+        "retrieval_calls": 1,
+        "filter_sent": {
+          "$and": [
+            {
+              "department": {
+                "$eq": "billing"
+              }
+            },
+            {
+              "audience": {
+                "$in": [
+                  "customer"
+                ]
+              }
+            }
+          ]
+        },
+        "returned_faq_ids": [
+          "BIL-10",
+          "BIL-06",
+          "BIL-09"
+        ],
+        "returned_departments": [
+          "billing",
+          "billing",
+          "billing"
+        ],
+        "top_similarity": 0.535,
+        "answer_source": "extractive_fallback",
+        "cited_ids": [
+          "BIL-10"
+        ],
+        "grounding": "pass",
+        "total_ms": 37.9
+      },
+      "response": "Yes. If money is debited but the order is not confirmed, no order is placed and the amount is refunded automatically within 5-7 business days. You can retry the order with the same or a different payment method."
+    }
+  ]
+}
